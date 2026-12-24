@@ -164,9 +164,10 @@ automatically a useful concept. Inspect callers and nearby representations; pref
 an existing knowledge owner when meanings agree. For class boundaries, use
 `representation-refactor-review` and its class-boundary guidance.
 
-Apply the improvement test: preserve behavior and keep the change only when the
-peer virtues improve together. Check whether it reduces reconstruction or
-coordinated edits without scattering invariants or adding chatty indirection.
+Apply the improvement test to the system's internal design after the change, including affected
+existing code and callers: preserve behavior and keep the change only when the
+peer virtues improve together. A smaller diff does not establish a better design. Check whether it
+reduces reconstruction or coordinated edits without scattering invariants or adding chatty indirection.
 Keep the current structure or try a smaller change when extraction does not help.
 
 ---

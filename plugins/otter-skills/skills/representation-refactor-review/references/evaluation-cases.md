@@ -112,6 +112,59 @@ Degraded mode:
 - use the same bounded seed and stopping rule with manual search and source reading;
 - report unavailable provider evidence instead of compensating with whole-repository enumeration.
 
+## Case 6 — Incumbent design versus appropriate patterns
+
+Plant a workflow whose state is encoded in strings and interacting flags, with repeated transition
+checks and invalid combinations handled across callers. Include a nearby simple, stable conditional
+whose cases share no lifecycle or independently varying behavior.
+
+Expected investigation:
+
+- compare the workflow's incumbent design and local repairs with a concrete State-based design;
+- account for the state objects and dispatch it adds as well as the flags, repeated decisions,
+  invalid combinations, and caller coordination it removes;
+- recommend the pattern-based design when it fits the virtues better, even if familiar local
+  idioms could patch the incumbent;
+- preserve the nearby conditional when a pattern adds no overall benefit;
+- choose the target across the virtues and plan small migration diffs, each working and tested;
+- accept accurate pattern-role names when they help readers understand the design.
+
+Provider value:
+
+- locations of state carriers, repeated decisions, transitions, and affected callers;
+- structural observations supporting comparison without choosing the design for the reviewer.
+
+Degraded mode:
+
+- trace the same state and transition rules through source, callers, and tests manually.
+
+## Case 7 — Small diff, worse resulting design
+
+Plant the same pricing rule in checkout, preview, and renewal code, expressed through different
+conditionals and nested loops. Supply a proposed patch that adds a special case to checkout alone.
+The added lines look straightforward and their focused test passes, but the other paths retain
+divergent versions of the rule.
+
+Expected investigation:
+
+- assess the resulting internal design, including the existing algorithm copies and their callers;
+- identify the shared business rule despite differences in syntax and local idioms;
+- show how the patch adds operators, operands, or paths and increases divergence between owners;
+- compare the patch with one authoritative pricing policy expressed as a developed concept;
+- recommend the better resulting design even when reaching it requires a larger total diff;
+- plan small diffs toward the more virtuous design, each leaving the system working and tested,
+  and preserve independent behavioral expectations in the tests;
+- reject a verdict based solely on the added lines being short, readable, or green.
+
+Provider value:
+
+- candidate algorithm similarities, decision locations, and affected callers;
+- evidence links for establishing shared meaning rather than assuming textual similarity proves it.
+
+Degraded mode:
+
+- trace the pricing rule through source, callers, and tests and compare the resulting designs.
+
 ## Acceptance matrix
 
 | Check | No provider | Provider available | Alternate provider |
@@ -122,6 +175,8 @@ Degraded mode:
 | States unavailable evidence | Required | Required for unsupported dimensions | Required |
 | Preserves coincidental duplication | Required | Required | Required |
 | Avoids automatic refactoring verdicts | Required | Required | Required |
+| Compares incumbent and pattern-based designs across the virtues | Required | Required | Required |
+| Assesses resulting system design beyond the diff | Required | Required | Required |
 | Re-evaluates after a change | Manual or tool-assisted | Provider-assisted where possible | Provider-assisted where possible |
 | Queries one bounded packet before broad reading | N/A | Required | Required when supported |
 | Stops after cited evidence is sufficient | Required | Required | Required |

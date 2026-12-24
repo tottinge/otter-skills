@@ -89,7 +89,9 @@ clean green baseline
 
 Red must fail for the missing or wrong behavior, not for a placeholder compile error or bare
 `fail()`. Green is the minimum production change. Refactor tests and production toward named
-virtues without changing behavior. When a step goes sideways, retreat to the last green saved
+virtues without changing behavior. Assess the system's resulting internal design, including affected
+existing code and callers, rather than the diff alone. A minimal Green patch can add complication
+that Refactor must address. When a step goes sideways, retreat to the last green saved
 state and choose a smaller behavior; never start another concern with the suite red.
 
 ## Test design rules

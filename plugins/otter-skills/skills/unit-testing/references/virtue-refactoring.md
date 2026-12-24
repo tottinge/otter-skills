@@ -4,12 +4,22 @@ Refactor toward named virtues while green. Working is non-negotiable; Unique, Si
 Developed, Brief, and Coherent are peers. Do not pursue fewer lines at the expense of behavior or
 an understandable representation.
 
-- **Unique / SPOT:** keep each fact in one authoritative home; do not abstract before a real second
-  instance exists.
-- **Simple:** reduce unnecessary operators, operands, paths, and machinery.
+The virtues assess the state of the system's internal design after each change, including affected
+existing code and callers. Minimal Green is an implementation step; a small diff does not establish
+a good stopping design. During Refactor, assess the resulting system against its prior state and
+address creeping complication from added conditionals, nested loops, and distributed semantics.
+Choose the more virtuous target design by evaluating the virtues together. Reach it through small
+diffs, each leaving the system working and tested, and assess each intermediate design across the
+peer virtues. A large cumulative diff is acceptable when it leads to the better overall design.
+
+- **Unique / SPOT:** keep each fact or algorithm in one authoritative home; distinguish shared
+  knowledge from coincidentally similar code before consolidating it.
+- **Simple:** pursue the fewest operators, operands, and execution paths overall for the required
+  behavior, including machinery outside the diff.
 - **Clear:** make intent agree for multiple readers, independently of line count.
 - **Easy:** make the likely next change local and understandable.
-- **Developed:** introduce a meaningful type or abstraction when the domain has outgrown primitives.
+- **Developed:** give meaningful concepts and rules an owner instead of repeatedly assembling
+  them through primitives, flags, loops, and conditionals.
 - **Coherent:** align vocabulary and structure with the surrounding system.
 - **Brief:** remove excess that adds no value, balanced against the other virtues.
 

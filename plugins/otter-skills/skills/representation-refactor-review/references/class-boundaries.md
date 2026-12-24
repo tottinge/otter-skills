@@ -1,10 +1,15 @@
 # Data Clusters, Construction Semantics, and Class Boundaries
 
-Use this pass to decide whether a data cluster deserves a type or an existing class contains independently meaningful concepts. The goal is knowledge ownership, not more classes.
+Use this pass to decide whether a data cluster deserves a type, a design role deserves a class,
+or an existing class contains independently meaningful concepts. Judge the resulting design across
+the virtues, including knowledge ownership.
 
 ## Core distinction
 
 > Introduce a class when related data and behaviour repeatedly travel together and have rules worth owning. Split a class when its data and methods form independently meaningful clusters joined by little shared behaviour.
+
+These are data-cluster and partitioning criteria. A class may also express a meaningful design
+role without repeated data travel; assess that role using the comparison below.
 
 Method/field clumping discovers candidate boundaries. Construction, invariants, lifecycle, and the resulting interface confirm or reject them.
 
@@ -43,7 +48,9 @@ The language constructor is not necessarily the authoritative constructor. Repea
 | Identity and independent lifecycle matter | Entity rather than value object |
 | Trusted storage must bypass ordinary creation | Explicit rehydration boundary |
 
-These are hypotheses, not automatic pattern prescriptions. Prefer local idioms and the smallest representation that gives the knowledge one authoritative home.
+These are hypotheses, not automatic pattern prescriptions. Compare the incumbent representation
+with suitable pattern-based alternatives across the virtues. Local idioms may perpetuate the
+problem; choose the representation that improves the design overall, including knowledge ownership.
 
 ## Find class partitions
 
@@ -86,10 +93,15 @@ Mostly “no, no, no, no, yes” strongly supports a split. Mixed answers requir
 
 ## Minimum recommendation thresholds
 
-Recommend **introducing a class** only with both:
+For **introducing a class from a data cluster**, require both:
 
 - repeated grouping or travel of the same values; and
 - shared construction rules, invariants, normalization, or behaviour.
+
+For a class serving a design-pattern role, establish the actual responsibility or variation it
+represents and compare the resulting design with the incumbent across the virtues. Repeated data
+grouping is not required for roles such as Strategy, State, or Adapter. Show how the participants
+and their interactions improve the affected code rather than merely adding a pattern-shaped shell.
 
 Recommend **splitting a class** only with all three:
 

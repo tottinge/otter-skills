@@ -12,14 +12,31 @@ Canonical write-up: [Eight Code Virtues (draft)](https://agileotter.blogspot.com
 
 Never sacrifice Working for any other virtue. Among the peers, do not automatically rank one above another. Prefer changes that improve **several** virtues at once, usually by finding a better representation of knowledge. When peers pull against each other, use judgment and the improvement test—not a fixed ordering.
 
+The virtues describe **the state of the system's internal design after each change**. Assess
+the resulting design against its prior state, including existing code, callers, and representations
+affected by the change. A small or locally tidy diff can leave the system less virtuous by adding
+branches, nesting, primitive coordination, or distributed semantics. Small implementation steps
+support safe progress; their size does not establish design quality. A more virtuous resulting
+design has higher value than a smaller total diff. Choose the target by evaluating the virtues
+together, then plan small diffs toward it, each leaving the system working and tested. The cumulative
+diff may be large; each intermediate state must preserve Working and be assessed across the peer
+virtues. Keep the investigation bounded
+to the affected design, but include enough context to expose costs displaced outside the diff.
+
 ### The improvement test
 
 Any proposed change must answer:
 
 1. Does it preserve **Working**?
-2. Given that it works, is the resulting code **really better** when Unique, Simple, Clear, Easy, Developed, Brief, and Coherent are considered **together**?
+2. Given that it works, is the system's resulting internal design **really better** than before when Unique, Simple, Clear, Easy, Developed, Brief, and Coherent are considered **together**, including effects beyond the changed lines?
 
-If not, revert or try something smaller. Completing a refactoring that leaves the software worse is not virtuous.
+If not, revert or choose a better design and a safe next step toward it. A smaller diff is not
+automatically a remedy. Completing a refactoring that leaves the software worse is not virtuous.
+
+Apply the same test to the incumbent design and concrete alternatives, including appropriate named
+design patterns. Existing code and familiar idioms have no presumption of good design. Recommend
+a pattern-based alternative when it improves the virtues overall; distinguish the target design
+from the small, working, tested steps used to reach it.
 
 ### Evidence, subjectivity, and judgment
 
@@ -64,6 +81,9 @@ critical severity.
 - Duplication is often non-textual: the same rule as calculation, conditional, comment, config, UI list, and test fixture.
 - Example: payment methods as enum + UI list + config strings + validation branches + serialisation maps + fixtures—different text, same knowledge.
 - Ask: would these have to change together because they express the same fact or rule? If yes, one authoritative home; derive the rest.
+- Distributed semantics can hide duplicated algorithms behind different syntax or local idioms.
+  Trace the rule across owners and callers: independently patched copies can diverge into real
+  behavioral errors. Consolidating that knowledge can improve Simple, Clear, Unique, and Developed.
 - Independent behavioral expectations are evidence about a rule, not a second
   executable policy owner. Keep hand-worked examples and counterexamples independent
   of production calculations and policy tables so tests can disagree with defects.
@@ -75,18 +95,25 @@ critical severity.
 
 ## 3. Simple — *as opposed to complicated*
 
-Simple is a **structural** property: fewer **operands**, **operations**, and **execution paths** for the same behaviour at the same scope.
+Simple is a **structural** property: the fewest **operators**, **operands**, and **execution paths**
+overall for the required behaviour. Compare designs at the same scope across the affected system,
+including existing code and callers, rather than counting only changed lines or a newly extracted body.
 
 - Not familiarity, fashion, or "only elementary features." Those may aid Clear or Coherent; Simple is literal machinery count.
 - A long procedural familiar solution can still be high in operands/ops/paths.
+- Adding another `if` or nested loop may be the smallest patch while increasing overall
+  complication. Repeated small patches can accumulate into a substantially worse design.
 - Tables can replace long conditional chains (one lookup vs many decision paths).
 - Collections replace `item1`/`item2`/`item3` coordination.
 - Named state replaces boolean soup and invalid-combination logic.
 - Named types replace primitive clusters passed and manipulated together.
 - Extracting a function may simplify **local** structure without reducing overall ops/paths—still useful locally; judge overall honestly.
-- Patterns/abstractions add their own structure; keep them only when what they remove exceeds what they add.
+- Compare the structure a pattern introduces with the decisions, coordination, and primitive
+  representations it replaces across the affected code. A named pattern can greatly simplify a
+  poor incumbent design. Structural reduction informs Simple; the overall decision balances all
+  peer virtues, so a gain in Clear, Easy, Developed, or Coherent can justify added structure.
 
-**Review implications:** Count operands, operations, paths—make measurable claims. High path complexity is typically P2. Prefer reductions of real machinery, not ceremony for its own sake.
+**Review implications:** Count operators, operands, paths—make measurable claims about the resulting design. High path complexity is typically P2. Compare the incumbent and alternative at the same scope; fewer changed lines, fewer classes, or familiar syntax do not establish simplicity.
 
 ## 4. Clear — *as opposed to puzzling*
 
@@ -118,6 +145,8 @@ Improvements to Easy often improve Simple, Brief, Unique, Clear, or Coherent at 
 
 Programs start from language primitives. As understanding grows, the program should grow **concepts of its own**.
 
+- Prefer developed concepts that own rules and behavior over repeatedly reconstructing those
+  concepts through primitives, flags, loops, and conditionals throughout the system.
 - Variables that travel together in args, loops, and branches often hide an undeclared type.
 - Functions that only operate on that group are candidate operations of the type.
 - Goal is not "classes for classes' sake"—it is representing a concept the program already repeatedly assembles.

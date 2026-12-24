@@ -56,8 +56,10 @@ In mathematical or algorithm contexts, conventional single-letter variables
 clearest choice. Let the mathematical domain win.
 
 ## Over-contextualization anti-pattern
-Pattern-combination names (`StrategyManagerFactory`, `DataProcessorHelper`) and
-noise-word hybrids impart little domain meaning. Strip them.
+Inspect pattern-combination names (`StrategyManagerFactory`, `DataProcessorHelper`) for words
+that obscure purpose or claim roles the code does not fulfill. Remove misleading or redundant
+words. Retain accurate pattern vocabulary such as `Factory`, `Strategy`, or `Adapter` when it
+helps the intended readers understand the design role; combine it with domain context as needed.
 
 ## Practical guidelines (from manuscript)
 1. Trust your context — don't repeat what's already given.

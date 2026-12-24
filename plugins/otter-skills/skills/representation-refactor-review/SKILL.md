@@ -6,7 +6,7 @@ description: Use when reviewing how code represents knowledge, identifying evide
 # Representation refactor review
 
 Review code as knowledge representation. Produce a short, prioritized set of evidence-backed
-representation concerns and the smallest plausible refactoring for each. The skill owns the
+representation concerns and a justified target design with small refactoring steps for each. The skill owns the
 interpretation and judgment; repository tools provide observations only.
 
 ## Boundaries
@@ -67,8 +67,9 @@ Otter-KR guide. Read evaluation cases only for an explicit provider evaluation o
    competing dialects, growing decisions, scattered ownership, dead representations, or function
    contracts that make callers infer meaning from types or result shapes.
 7. Separate observation, inference, and action. Provider output is evidence, never a diagnosis.
-8. Propose the smallest mechanical move and apply the improvement test across Working and the peer
-   virtues. Leave a concern out if no concrete improvement is justified.
+8. Compare the incumbent design with suitable alternatives, including applicable named design
+   patterns, across Working and the peer virtues. Recommend the better design and identify small
+   mechanical steps toward it. Leave a concern out if no concrete improvement is justified.
 
 ## Evidence-provider contract
 
@@ -100,6 +101,21 @@ For ZOM, ask what multiplied: values suggest a collection, fields a value object
 owner, roles a strategy/table, states a state model, rules a policy, and scattered ownership one
 authoritative home. Counts and patterns establish pressure; source, tests, and likely change decide.
 
+### Compare the incumbent with pattern-based alternatives
+
+The incumbent design gets no free pass for being familiar or already implemented. When the observed
+problem fits a named design pattern, compare a concrete pattern-based design with the incumbent
+and plausible local repairs. Account for complexity, primitive density, knowledge ownership,
+clarity, changeability, and coherence across the affected code, including callers. Local idioms
+may be part of the design problem; familiarity alone does not justify preserving them.
+
+Recommend the pattern-based design when it fits the virtues better overall. Explain which existing
+decisions, coordination, or primitive representations it replaces and what structure it introduces.
+Pattern recognition alone does not establish a benefit, and extra types alone do not establish a
+cost that outweighs it. Choose the more virtuous target design, then plan small diffs toward it,
+each leaving the system working and tested. Small steps do not require retaining the incumbent
+architecture.
+
 ### Preserve knowledge across boundaries
 
 Trace a distinction from the producer that knows it to the consumer that needs it. Flag cases
@@ -126,8 +142,9 @@ caller compatibility when proposing a change.
 ## Class and value-object restraint
 
 Do not recommend a class from size, field count, method count, or clumping alone. Introduce a type
-when values repeatedly travel together and share construction rules, invariants, normalization, or
-behavior worth owning. Split a class only when there are at least two meaningful clusters with a
+when it owns meaningful construction rules, invariants, normalization, behavior, or a design role
+supported by the comparison above. Repeatedly traveling values are one source of evidence, not a
+prerequisite for every type. Split a class only when there are at least two meaningful clusters with a
 small interaction boundary. Read `class-boundaries.md` before reporting such a recommendation.
 
 ## Finding format
@@ -141,7 +158,7 @@ priority sections:
 - Virtues under pressure: ...
 - Observation: what the code demonstrates
 - Inference: why that indicates representation pressure
-- Action: the smallest refactoring move
+- Action: target design and the next small refactoring step
 - Why necessary: maintenance or behavioral consequence
 ```
 
@@ -151,9 +168,15 @@ must not be inflated. Finish with verification gaps and a short verdict.
 
 ## Improvement test
 
+Assess the state of the system's internal design after each change, compared with its prior state.
 Keep a recommendation only if behavior remains Working and the overall representation improves
-across the peer virtues together. Name the tradeoff: vocabulary, ownership, path count,
-changeability, indirection, or coupling. Do not refactor for fewer lines or smaller files alone.
+across the peer virtues together. Include affected existing code and callers; a simpler diff can
+add operators, operands, paths, primitive coordination, or distributed semantics to the system.
+Name the tradeoff: vocabulary, ownership, path count, changeability, indirection, or coupling.
+Small steps control execution risk; the smallest diff is not a design objective. Do not refactor
+for fewer lines or smaller files alone. Prefer the more virtuous resulting design even when the
+cumulative diff is large. Plan small diffs toward that target, each leaving the system working
+and tested, and assess each resulting intermediate design across the peer virtues.
 
 For an implementation task, preserve or add tests and re-evaluate the same evidence afterward. For
 a review-only task, do not edit production code, commit, or push.
