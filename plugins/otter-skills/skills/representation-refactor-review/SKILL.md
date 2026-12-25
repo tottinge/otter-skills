@@ -67,9 +67,10 @@ Otter-KR guide. Read evaluation cases only for an explicit provider evaluation o
    competing dialects, growing decisions, scattered ownership, dead representations, or function
    contracts that make callers infer meaning from types or result shapes.
 7. Separate observation, inference, and action. Provider output is evidence, never a diagnosis.
-8. Compare the incumbent design with suitable alternatives, including applicable named design
-   patterns, across Working and the peer virtues. Recommend the better design and identify small
-   mechanical steps toward it. Leave a concern out if no concrete improvement is justified.
+8. Map the incumbent mechanisms for each affected responsibility to the proposed replacement,
+   including applicable named design patterns. Compare both complete designs across Working and
+   the peer virtues. Recommend the better design and identify small mechanical steps toward it.
+   Leave a concern out if no concrete improvement is justified.
 
 ## Evidence-provider contract
 
@@ -108,6 +109,19 @@ problem fits a named design pattern, compare a concrete pattern-based design wit
 and plausible local repairs. Account for complexity, primitive density, knowledge ownership,
 clarity, changeability, and coherence across the affected code, including callers. Local idioms
 may be part of the design problem; familiarity alone does not justify preserving them.
+
+Make the replacement accounting explicit before giving a design verdict: identify the incumbent
+parameters, flags, dictionaries, adapters, branches, forwarding, and access conventions serving
+the responsibility; show what the proposed owner gathers, eliminates, retains, and genuinely adds.
+Use a short before/after map when useful. Counting the pattern's structure without accounting for
+the mechanism it replaces is an invalid comparison.
+
+Interpret syntax counts through that map. A new construction call may be an entry point for
+information already handled across the incumbent design, rather than a new responsibility.
+Even a net increase in call or attribute sites needs explanation: distinguish changed expression
+of existing work from added coordination or indirection. Charge genuine new machinery and credit
+eliminated machinery and mechanism variety. A class that merely wraps the old protocol has a
+different effect from one that replaces it; neither the pattern name nor raw deltas decide.
 
 Recommend the pattern-based design when it fits the virtues better overall. Explain which existing
 decisions, coordination, or primitive representations it replaces and what structure it introduces.
@@ -158,7 +172,7 @@ priority sections:
 - Virtues under pressure: ...
 - Observation: what the code demonstrates
 - Inference: why that indicates representation pressure
-- Action: target design and the next small refactoring step
+- Action: target design, the incumbent mechanisms it replaces, and the next small refactoring step
 - Why necessary: maintenance or behavioral consequence
 ```
 

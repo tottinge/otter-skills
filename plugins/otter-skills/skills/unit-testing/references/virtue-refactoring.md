@@ -12,6 +12,12 @@ Choose the more virtuous target design by evaluating the virtues together. Reach
 diffs, each leaving the system working and tested, and assess each intermediate design across the
 peer virtues. A large cumulative diff is acceptable when it leads to the better overall design.
 
+During Refactor, map the incumbent mechanisms for a responsibility to their replacement. Account
+for the parameters, flags, adapters, forwarding, and decisions gathered or eliminated by a new
+owner before treating its construction calls or attribute accesses as added complication. Compare
+the complete mechanisms serving the same behavior; a wrapper retaining the old machinery is a
+different result from replacing it with one developed concept.
+
 - **Unique / SPOT:** keep each fact or algorithm in one authoritative home; distinguish shared
   knowledge from coincidentally similar code before consolidating it.
 - **Simple:** pursue the fewest operators, operands, and execution paths overall for the required

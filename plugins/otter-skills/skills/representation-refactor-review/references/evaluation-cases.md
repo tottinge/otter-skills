@@ -165,6 +165,42 @@ Degraded mode:
 
 - trace the pricing rule through source, callers, and tests and compare the resulting designs.
 
+## Case 8 — Command consolidation versus added wrapping
+
+Supply an incumbent invocation design that passes analyzer arguments, repository requirements,
+and failure policy through parameters, flags, dictionaries, partials, and lambdas. Its runner
+interprets those combinations to select a calling convention. Supply two behavior-preserving
+alternatives: a prepared Command that replaces that distributed protocol, and a Command-shaped
+wrapper that retains the old interpretation and coordination. Include syntax counts showing more
+construction calls and attribute sites in the consolidating alternative.
+
+Expected investigation:
+
+- map each responsibility and information flow from the incumbent mechanisms to each alternative;
+- identify which coordination is gathered, eliminated, retained, or genuinely added;
+- explain that construction sites can replace existing handling of the same information; neither
+  their gross count nor a net increase establishes new responsibilities or a worse design;
+- include the incumbent's attribute reads, local accesses, forwarding, adapters, and branch
+  conventions in the comparison, together with the new owner's construction and invocation costs;
+- assess the reduced variety and distribution of mechanisms across Simple, Developed, Unique,
+  and Coherent, alongside all other virtues; do not automatically label Simple worse or mixed
+  merely because call or attribute counts rise;
+- recommend the consolidating design when that complete comparison establishes an improvement;
+  identify the retained machinery in the wrapping alternative and reject it when its costs
+  outweigh its benefits; the Command name alone establishes neither verdict;
+- preserve behavioral evidence and state measurement limits without treating unsupported syntax
+  as zero cost or using missing counts to give the incumbent a free pass.
+
+Provider value:
+
+- source locations and before/after observations for callers, adapters, the runner, and new owner;
+- counts whose changes can be traced to concrete responsibilities and replaced mechanisms.
+
+Degraded mode:
+
+- inspect the same bounded scope and build the replacement map from source and tests; distinguish
+  a real consolidation from an extraction or wrapper without requiring a numeric design score.
+
 ## Acceptance matrix
 
 | Check | No provider | Provider available | Alternate provider |
@@ -176,6 +212,7 @@ Degraded mode:
 | Preserves coincidental duplication | Required | Required | Required |
 | Avoids automatic refactoring verdicts | Required | Required | Required |
 | Compares incumbent and pattern-based designs across the virtues | Required | Required | Required |
+| Accounts for incumbent mechanisms replaced before interpreting pattern costs or syntax deltas | Required | Required | Required |
 | Assesses resulting system design beyond the diff | Required | Required | Required |
 | Re-evaluates after a change | Manual or tool-assisted | Provider-assisted where possible | Provider-assisted where possible |
 | Queries one bounded packet before broad reading | N/A | Required | Required when supported |

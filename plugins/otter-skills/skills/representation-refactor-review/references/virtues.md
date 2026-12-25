@@ -112,6 +112,13 @@ including existing code and callers, rather than counting only changed lines or 
   representations it replaces across the affected code. A named pattern can greatly simplify a
   poor incumbent design. Structural reduction informs Simple; the overall decision balances all
   peer virtues, so a gain in Clear, Easy, Developed, or Coherent can justify added structure.
+- Account for the incumbent's mechanism before interpreting a count change. Trace how both
+  designs handle the same information and responsibility: a Command construction call can replace
+  parameter forwarding, flags, dictionaries, partials, lambdas, and a runner's interpretation of
+  their combinations. Explain even net syntax deltas; they do not count new responsibilities.
+  Gathering that varied coordination under one owner can improve Simple as well as Developed,
+  Unique, and Coherent. Credit the mechanism eliminated, account for the new owner's machinery,
+  and distinguish consolidation from a wrapper that leaves the old coordination intact.
 
 **Review implications:** Count operators, operands, paths—make measurable claims about the resulting design. High path complexity is typically P2. Compare the incumbent and alternative at the same scope; fewer changed lines, fewer classes, or familiar syntax do not establish simplicity.
 
