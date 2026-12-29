@@ -101,6 +101,42 @@ A useful extracted function names a concept. A codebase with good function
 names is **browseable**: readers can scan function calls without reading
 implementations, find what they need, and change it safely.
 
+## Abstraction zones and information hiding
+
+Derrick Brandt's [*How to Write Clean Code, Actually..*](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524)
+(August 13, 2025) uses three zones: the overall goal, its meaningful tasks, and
+their detailed mechanisms. Use the progression to review names and read a caller
+without repeatedly changing the level of detail. A name should prepare the reader
+for what its implementation contains. The numbered zones are a reading heuristic;
+they do not require three layers, more functions, or generic verb prefixes.
+
+David L. Parnas's [*On the Criteria To Be Used in Decomposing Systems into Modules*](https://doi.org/10.1145/361598.361623),
+*Communications of the ACM* 15(12), December 1972, pp. 1053–1058, supplies the
+boundary criterion. See “The Criteria,” p. 1056, and the conclusion, p. 1058, in this
+[scan of the original publication](https://john.cs.olemiss.edu/~hcc/csci658/notes/localcopy/Parnas_Criteria_Decomposing.pdf).
+It recommends organizing around difficult or changeable decisions and hiding them
+behind interfaces, rather than assigning a module to each processing step. The
+paper cites an earlier 1971 Carnegie-Mellon technical report of the same title.
+
+Apply the two ideas as separate checks:
+
+- **Naming:** Does the caller express its intent through concepts at a consistent
+  level, with details available when needed?
+- **Boundary:** Which decision belongs here, and can it change without callers
+  reconstructing or depending on its implementation?
+
+For example, `publish_report` can coordinate report generation and delivery.
+A `ReportStore` might protect the storage representation and access strategy.
+Its public names should describe storage capabilities; callers should not need
+to reproduce its file layout or encoding rules. Several workflow steps may use
+that same owner.
+
+This combined review is our synthesis. Clear task names do not prove information
+hiding, and a hidden decision does not guarantee clear names. Keep a function local
+when it only improves the narrative; choose a module boundary when it establishes
+an appropriate knowledge owner. Route broader ownership changes to
+`representation-refactor-review` and its [modularity guidance](../../representation-refactor-review/references/modularity.md).
+
 ## Extraction moments (decision table)
 
 | Signal in code | Candidate to investigate |

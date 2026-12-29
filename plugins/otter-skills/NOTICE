@@ -16,6 +16,8 @@ claim that they endorse this project or license its original source material:
 - Martin Fowler: the refactoring vocabulary and catalog.
 - Emily Bache and Llewellyn Falco: approval-testing and legacy-code practices.
 - GeePaw Hill: microtest rhythm and incremental switchover.
+- Derrick Brandt: abstraction zones for naming and reading code.
+- David L. Parnas: information hiding as a criterion for module boundaries.
 
 Specific source links and narrower contribution notes are retained with the
 skills that use them.

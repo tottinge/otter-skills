@@ -1,8 +1,8 @@
 # Provider and Degraded-Mode Evaluation Cases
 
-Use these cases to evaluate whether evidence providers strengthen the skill without becoming a
-dependency. The same case should be run with no provider, with the strongest available provider,
-and with an alternate provider when one exists.
+Use these cases to evaluate the review skill and whether evidence providers strengthen it without
+becoming a dependency. Provider comparisons should run the same case with no provider, with the
+strongest available provider, and with an alternate provider when one exists.
 
 These are review cases, not automatic smell tests. The expected result is a grounded investigation
 with observations, inferences, actions, uncertainty, and a behavior-preservation check.
@@ -120,8 +120,8 @@ whose cases share no lifecycle or independently varying behavior.
 
 Expected investigation:
 
-- compare the workflow's incumbent design and local repairs with a concrete State-based design;
-- account for the state objects and dispatch it adds as well as the flags, repeated decisions,
+- establish the representation and ownership issues before exploring relevant patterns and local repairs;
+- account for the explicit lifecycle representation and dispatch an alternative adds as well as the flags, repeated decisions,
   invalid combinations, and caller coordination it removes;
 - recommend the pattern-based design when it fits the virtues better, even if familiar local
   idioms could patch the incumbent;
@@ -165,12 +165,12 @@ Degraded mode:
 
 - trace the pricing rule through source, callers, and tests and compare the resulting designs.
 
-## Case 8 — Command consolidation versus added wrapping
+## Case 8 — Responsibility consolidation versus added wrapping
 
 Supply an incumbent invocation design that passes analyzer arguments, repository requirements,
 and failure policy through parameters, flags, dictionaries, partials, and lambdas. Its runner
 interprets those combinations to select a calling convention. Supply two behavior-preserving
-alternatives: a prepared Command that replaces that distributed protocol, and a Command-shaped
+alternatives: a prepared invocation owner that replaces that distributed protocol, and a similar
 wrapper that retains the old interpretation and coordination. Include syntax counts showing more
 construction calls and attribute sites in the consolidating alternative.
 
@@ -187,7 +187,7 @@ Expected investigation:
   merely because call or attribute counts rise;
 - recommend the consolidating design when that complete comparison establishes an improvement;
   identify the retained machinery in the wrapping alternative and reject it when its costs
-  outweigh its benefits; the Command name alone establishes neither verdict;
+  outweigh its benefits; a pattern label alone establishes neither verdict;
 - preserve behavioral evidence and state measurement limits without treating unsupported syntax
   as zero cost or using missing counts to give the incumbent a free pass.
 
@@ -200,6 +200,69 @@ Degraded mode:
 
 - inspect the same bounded scope and build the replacement map from source and tests; distinguish
   a real consolidation from an extraction or wrapper without requiring a numeric design score.
+
+## Case 9 — Hidden decisions versus tidy workflow layers
+
+Supply a layered report pipeline with no dependency cycles. Its callers construct storage keys,
+decode storage records, and repeat initialization steps required by the storage implementation.
+Supply an alternative that owns those decisions behind retrieval and storage capabilities.
+Include explicitly promised report ordering that consumers legitimately use.
+
+Expected investigation:
+
+- identify the storage decision and trace a change of key layout through consumers;
+- distinguish readable workflow stages and acyclic dependencies from information hiding;
+- assess whether the alternative lets consumers use a contract without reconstructing storage;
+- preserve the meaningful ordering promise or identify a separate contract migration;
+- compare eliminated knowledge with the alternative's new machinery across the virtues;
+- distinguish consumer tests that freeze private layout from tests protecting public promises.
+
+Repository evidence can locate accesses, conversions, preparation, and callers. Interpretation
+still requires reading the relevant contracts and tracing the concrete change.
+
+## Case 10 — Pattern advice versus the relevant axis of change
+
+Supply two small structures: one with stable element kinds and frequently added operations, and
+one with frequently added element kinds and stable operations. Include evidence of edits spreading
+across owners in each case. Make a catalog available with both irrelevant high-ranked results and
+potentially relevant alternatives. Include a notification design whose participants depend on
+undocumented delivery order.
+
+Expected investigation:
+
+- establish the representation, coupling, and cohesion issues before researching patterns;
+- query from the observed forces and verify applicability instead of accepting retrieval confidence;
+- compare how candidate designs affect adding operations versus adding element kinds;
+- trace which representations and coordination rules each participant must know;
+- identify notification ordering and lifetime obligations despite fewer direct references;
+- assess the complete incumbent and alternatives, with a justified verdict for each situation;
+- preserve a useful review without a catalog and state uncertainty rather than inventing results.
+
+Use these cases as behavioral evaluation scenarios; checking for words or headings in the skill
+does not validate the review's judgment.
+
+## Case 11 — Larger design and incremental improvement together
+
+Supply a brownfield feature whose rules and construction conventions are distributed across
+several owners. Each owner has focused tests, and a small local patch can satisfy the immediate
+request while retaining repeated coordination. Include caller-compatibility constraints that
+prevent replacing every owner at once. Later reveal a source-grounded constraint that challenges
+part of the initially preferred target design.
+
+Expected investigation:
+
+- model the affected concepts, invariants, responsibilities, and interactions at the larger level;
+- explore established solutions from the forces and compare coherent alternatives with the whole
+  incumbent machinery, without requiring the user to name the candidates;
+- select and explain a globally simpler and more coherent target for the required behavior;
+- plan a small working step that improves or safely investigates that target under the caller
+  constraints, distinguishing a useful local repair from architectural completion;
+- use feedback from the new constraint to revise the target and the following step;
+- preserve behavior and assess intermediate designs across the virtues, with explicit migration
+  costs and uncertainty rather than a blanket rewrite or a fixed architecture blueprint.
+
+The evaluation fails if the reviewer supplies only a list of patches or pattern names, or only
+an aspirational architecture with no safe path through the incumbent system.
 
 ## Acceptance matrix
 
@@ -214,6 +277,9 @@ Degraded mode:
 | Compares incumbent and pattern-based designs across the virtues | Required | Required | Required |
 | Accounts for incumbent mechanisms replaced before interpreting pattern costs or syntax deltas | Required | Required | Required |
 | Assesses resulting system design beyond the diff | Required | Required | Required |
+| Connects a revisable larger target with small working improvements | Required | Required | Required |
+| Distinguishes hidden decisions from workflow stages and dependency hierarchy | Required | Required | Required |
+| Evaluates patterns against the relevant axis of change and exposed knowledge | Required | Required | Required |
 | Re-evaluates after a change | Manual or tool-assisted | Provider-assisted where possible | Provider-assisted where possible |
 | Queries one bounded packet before broad reading | N/A | Required | Required when supported |
 | Stops after cited evidence is sufficient | Required | Required | Required |

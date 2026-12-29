@@ -12,6 +12,13 @@ Choose the more virtuous target design by evaluating the virtues together. Reach
 diffs, each leaving the system working and tested, and assess each intermediate design across the
 peer virtues. A large cumulative diff is acceptable when it leads to the better overall design.
 
+Keep the larger design and the next green refactoring in view together. Use or refine a model of
+the affected concepts, responsibilities, invariants, and boundaries; consider whether a globally
+simpler and more coherent structure would replace the incumbent machinery. Connect the next
+small step to that target and use its feedback to revise the model. A local repair can be useful
+without settling the architectural question. Routine green refactoring need not trigger a broad
+study; use `representation-refactor-review` when the larger design requires investigation.
+
 During Refactor, map the incumbent mechanisms for a responsibility to their replacement. Account
 for the parameters, flags, adapters, forwarding, and decisions gathered or eliminated by a new
 owner before treating its construction calls or attribute accesses as added complication. Compare

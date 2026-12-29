@@ -41,6 +41,11 @@ Preserve behavior during the move. Run contained tests or characterization befor
 
 Avoid introducing a general architecture merely to test one path. A seam is successful when it unlocks trustworthy feedback with limited new knowledge and ownership.
 
+A test seam does not by itself establish a useful module. When recommending a lasting boundary,
+identify the decision it protects and the promises callers need; preserve useful result meanings
+while hiding implementation machinery. Use [the modularity review](../../representation-refactor-review/references/modularity.md)
+for the broader design assessment. A minimal safety seam can remain an intermediate step.
+
 ## Test doubles
 
 Use a double to control or observe a collaborator, not to reproduce its entire implementation.

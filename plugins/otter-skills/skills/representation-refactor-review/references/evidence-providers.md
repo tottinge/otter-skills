@@ -50,6 +50,14 @@ Current examples include:
 
 Use the [Otter-KR guide](provider-otter-kr.md) to choose the first query when it covers the scope.
 
+## Pattern research is a separate capability
+
+A design-patterns MCP can supply candidate designs, applicability, and liabilities. Its catalog
+output is not repository evidence and cannot establish modularity or a virtue improvement.
+Use [pattern evaluation](pattern-evaluation.md) for catalog research and compare each candidate
+against the actual owners, consumers, and contracts. Keep repository evidence and pattern advice
+distinct; catalog lookup does not replace the first bounded repository packet.
+
 ## Evidence request patterns
 
 ### Baseline review

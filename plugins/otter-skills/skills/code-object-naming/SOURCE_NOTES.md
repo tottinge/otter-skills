@@ -50,6 +50,20 @@ Source: `vendor-sources/naming_shortguide/` (manuscript MD chapters)
    because it is the most concise heuristic for intent vs. composition.
 5. **Cross-link to representation-refactor-review** rather than duplicating Eight Virtues content.
 
+## Additional sources: abstraction and module boundaries
+
+- Derrick Brandt, [*How to Write Clean Code, Actually..*](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524),
+  August 13, 2025: abstraction zones and the stepdown reading heuristic.
+- David L. Parnas, [*On the Criteria To Be Used in Decomposing Systems into Modules*](https://doi.org/10.1145/361598.361623),
+  *Communications of the ACM* 15(12), December 1972, pp. 1053–1058:
+  information hiding; verified against the
+  [original publication scan](https://john.cs.olemiss.edu/~hcc/csci658/notes/localcopy/Parnas_Criteria_Decomposing.pdf),
+  especially pp. 1056 and 1058.
+
+These additions are separate from Ottinger's manuscript digests. The combined
+naming/boundary checks and report-storage example are this skill's synthesis.
+The rubric does not adopt fixed architectural layers or a verb-based naming taxonomy.
+
 ## Deferred publication consideration
 
 If the manuscript sources themselves are prepared for publication, clean the

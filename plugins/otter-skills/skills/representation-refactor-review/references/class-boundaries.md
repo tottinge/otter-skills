@@ -13,6 +13,10 @@ role without repeated data travel; assess that role using the comparison below.
 
 Method/field clumping discovers candidate boundaries. Construction, invariants, lifecycle, and the resulting interface confirm or reject them.
 
+For a boundary recommendation, also apply [the modularity review](modularity.md): identify its
+protected decision, public promises, and the changes that should remain local. Classes are one
+possible implementation of a module; these clustering criteria do not define every module boundary.
+
 ## Trace construction semantics
 
 For a suspected concept, find every path that can create or assemble it:
@@ -43,8 +47,8 @@ The language constructor is not necessarily the authoritative constructor. Repea
 | Values merely travel together | Parameter object or data record |
 | Values share validity or normalization rules | Value object with guarded construction |
 | Several input forms converge on one valid form | Named factories or parsers |
-| Optional groups accumulate over stages | Builder, draft, or explicit staged state |
-| Some fields are derived from canonical inputs | Factory that computes rather than accepts them |
+| Optional groups accumulate over stages | Explicit draft or staged construction with completion rules |
+| Some fields are derived from canonical inputs | Construction boundary that computes rather than accepts them |
 | Identity and independent lifecycle matter | Entity rather than value object |
 | Trusted storage must bypass ordinary creation | Explicit rehydration boundary |
 
@@ -100,7 +104,7 @@ For **introducing a class from a data cluster**, require both:
 
 For a class serving a design-pattern role, establish the actual responsibility or variation it
 represents and compare the resulting design with the incumbent across the virtues. Repeated data
-grouping is not required for roles such as Strategy, State, or Adapter. Show how the participants
+grouping is not required for a role supported by observed variation or a boundary responsibility. Show how the participants
 and their interactions improve the affected code rather than merely adding a pattern-shaped shell.
 
 Recommend **splitting a class** only with all three:

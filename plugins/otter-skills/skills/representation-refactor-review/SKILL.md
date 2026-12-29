@@ -1,22 +1,43 @@
 ---
 name: representation-refactor-review
-description: Use when reviewing how code represents knowledge, identifying evidence-backed refactoring opportunities, applying the Eight Virtues, SPOT, ZOM, or the improvement test, or evaluating data and class boundaries. Do not use for bug/security-only review, test-first implementation, delivery slicing, or focused identifier naming.
+description: Use when reviewing how code represents knowledge, assessing modularity and information hiding, comparing design-pattern alternatives, identifying evidence-backed refactoring opportunities, applying the Eight Virtues, SPOT, ZOM, or the improvement test, or evaluating data, class, and module boundaries. Do not use for bug/security-only review, test-first implementation, delivery slicing, or focused identifier naming.
 ---
 
 # Representation refactor review
 
-Review code as knowledge representation. Produce a short, prioritized set of evidence-backed
-representation concerns and a justified target design with small refactoring steps for each. The skill owns the
+Review code's knowledge representation and responsibility boundaries. Produce a short, prioritized
+set of evidence-backed design concerns and a justified target design with small refactoring steps for each. The skill owns the
 interpretation and judgment; repository tools provide observations only.
 
 ## Boundaries
 
 Use this skill for broad craft review, refactoring readiness, cumulative change review, data
-clusters, data classes, class boundaries, SPOT, ZOM, the Eight Virtues, or the improvement test.
+clusters, data classes, class and module boundaries, information hiding, design-pattern alternatives,
+SPOT, ZOM, the Eight Virtues, or the improvement test.
 
 Hand off the primary task to the specialist workflow for correctness/security-only review,
 test-first implementation, legacy characterization, delivery slicing, or focused identifier
 naming. A broad review may still mention evidence from those areas.
+
+## Work at two design levels together
+
+Maintain a revisable view of the larger target design alongside the next safe improvement.
+At the larger level, model the affected concepts, invariants, responsibilities, boundaries,
+and interactions; consider a globally simpler and more coherent shape for the required behavior.
+Compare the complete incumbent with concrete alternatives, including established solutions to
+the observed design forces. Familiar local structure and low migration cost do not establish
+the best target.
+
+At the incremental level, choose small, behavior-preserving, tested steps that improve the
+existing system and advance or investigate that target. Explain how each step relates to the
+larger design; a useful local repair may solve a defect without resolving its architectural cause.
+Implementation feedback should refine the target as well as the next step. Neither view replaces
+the other: brownfield safety does not require architectural inertia, and a target architecture
+does not authorize a rewrite or speculative extension points.
+
+Scale this reasoning to the task. Reuse an established target when appropriate; a local change
+does not require a new whole-system study. Keep uninvestigated architectural hypotheses explicit
+and retain the bounded evidence workflow below.
 
 ## First repository evidence
 
@@ -35,15 +56,19 @@ Load only what the request needs:
 | --- | --- |
 | Virtue definitions or the improvement test | [`references/virtues.md`](references/virtues.md) |
 | Data clusters, value objects, class extraction, or class splitting | [`references/class-boundaries.md`](references/class-boundaries.md) |
+| Module boundaries, hidden decisions, interface leaks, or change propagation | [`references/modularity.md`](references/modularity.md) |
+| Exploring alternatives after identifying a representation, modularity, structure, coupling, or cohesion issue | [`references/pattern-evaluation.md`](references/pattern-evaluation.md) |
 | Selecting or comparing providers, or resolving a capability gap | [`references/evidence-providers.md`](references/evidence-providers.md) |
 | Explicitly evaluating or substituting providers | [`references/evaluation-cases.md`](references/evaluation-cases.md) |
 
 Do not read every reference by default. Read `virtues.md` before writing findings; read one
 provider guide only when the review needs it; read `class-boundaries.md` only when a type or
-boundary recommendation is plausible. When using Otter-KR for a routine review, its provider guide
+class-boundary recommendation is plausible. When using Otter-KR for a routine review, its provider guide
 is sufficient; do not also load the general provider guide unless comparing providers or resolving
 a capability gap. When no provider is connected, use the fallback in this skill without loading the
-Otter-KR guide. Read evaluation cases only for an explicit provider evaluation or substitution.
+Otter-KR guide. Read `modularity.md` for a module-boundary recommendation and
+`pattern-evaluation.md` when researching or comparing patterns. Read evaluation cases only for
+an explicit skill/provider evaluation or substitution.
 
 ## Bounded review workflow
 
@@ -63,13 +88,16 @@ Otter-KR guide. Read evaluation cases only for an explicit provider evaluation o
    and no unresolved material question. If the packet raises a specific question, use at most two
    focused follow-ups; never repeat overlapping research merely to gather more context.
 5. Read the selected code for the audience and identify where intent had to be reconstructed.
-6. Observe representation pressure: repeated knowledge, traveling values, primitive clusters,
+6. Observe representation and modularity pressure: repeated knowledge, traveling values, primitive clusters,
    competing dialects, growing decisions, scattered ownership, dead representations, or function
-   contracts that make callers infer meaning from types or result shapes.
+   contracts that make callers infer meaning from types or result shapes. Establish structural,
+   coupling, or cohesion concerns through the affected responsibilities and interactions.
 7. Separate observation, inference, and action. Provider output is evidence, never a diagnosis.
-8. Map the incumbent mechanisms for each affected responsibility to the proposed replacement,
-   including applicable named design patterns. Compare both complete designs across Working and
-   the peer virtues. Recommend the better design and identify small mechanical steps toward it.
+8. Form or revisit the larger target design from the observed forces. Map the incumbent mechanisms
+   for the affected responsibilities to concrete alternatives, considering relevant patterns and
+   how they work together. Compare complete designs across Working and the peer virtues. Choose
+   a target and the next small working steps; explain how they improve the incumbent and test or
+   advance that target. Revisit both levels as evidence changes.
    Leave a concern out if no concrete improvement is justified.
 
 ## Evidence-provider contract
@@ -97,18 +125,38 @@ Use these as questions, not automatic prescriptions:
 - Long conditionals, flags, or type checks: is variation better represented as data, policy, or state?
 - Imports, bridges, or co-change: is the boundary intentional or is ownership scattered?
 - Dead branches or obsolete parameters: is a ghost dialect misleading maintainers?
+- Module boundaries: which decision is protected, and which plausible changes still require callers
+  to know its representation, preparation, or sequencing rules?
 
 For ZOM, ask what multiplied: values suggest a collection, fields a value object, behavior an
 owner, roles a strategy/table, states a state model, rules a policy, and scattered ownership one
 authoritative home. Counts and patterns establish pressure; source, tests, and likely change decide.
 
-### Compare the incumbent with pattern-based alternatives
+### Assess modularity explicitly
 
-The incumbent design gets no free pass for being familiar or already implemented. When the observed
-problem fits a named design pattern, compare a concrete pattern-based design with the incumbent
-and plausible local repairs. Account for complexity, primitive density, knowledge ownership,
-clarity, changeability, and coherence across the affected code, including callers. Local idioms
+For a boundary concern, identify the protected decision, public promises, and a plausible change.
+Trace which owners and callers would need edits and what knowledge each needs. Assess local
+comprehension and independent implementation as well as change propagation. A module can be a
+function, class, package, or subsystem; file count and dependency layering do not establish
+information hiding. Use [the modularity review](references/modularity.md) to distinguish a useful
+contract from leaked implementation knowledge. Keep consumer-relevant meaning explicit while
+encapsulating the machinery that produces it.
+
+### Explore alternatives from the observed issue
+
+The incumbent design gets no free pass for being familiar or already implemented. First describe
+the observed representation, modularity, structure, coupling, or cohesion issue and the change it
+makes difficult. Then consider patterns that address those forces alongside plausible local
+repairs. Compare concrete alternatives with the incumbent. Account for complexity, primitive
+density, knowledge ownership, clarity, changeability, and coherence across the affected code,
+including callers. Local idioms
 may be part of the design problem; familiarity alone does not justify preserving them.
+
+Once those forces are established, use an available pattern catalog or design-patterns MCP to
+research candidate intent, participants, applicability, and liabilities. Its recommendations and scores are search aids,
+not repository evidence or virtue verdicts. Follow [pattern evaluation](references/pattern-evaluation.md)
+to compare the decision encapsulated, representation developed, supported axis of change, and
+costs displaced to callers. Continue with the same comparison when no catalog is available.
 
 Make the replacement accounting explicit before giving a design verdict: identify the incumbent
 parameters, flags, dictionaries, adapters, branches, forwarding, and access conventions serving
@@ -179,6 +227,11 @@ priority sections:
 Every finding needs all six fields. P1 threatens Working or Unique; P2 seriously pressures Simple,
 Clear, Developed, or Coherent; P3 concerns likely changeability or mild drift; P4 is polish and
 must not be inflated. Finish with verification gaps and a short verdict.
+
+When findings share a design cause, give one concise overall design argument: the incumbent's
+shape, the concrete alternatives and their tradeoffs, the selected target, and how the proposed
+steps relate to it. Individual fixes alone do not supply that argument. State what remains
+hypothetical and what implementation feedback would cause the target to change.
 
 ## Improvement test
 

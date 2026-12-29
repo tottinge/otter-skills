@@ -109,6 +109,19 @@ audience. Prefer team idioms and language conventions over universal rules.
   domain term, idiomatic library pattern).
 - **Unprofitable struggle**: unfamiliar with no payoff — refactor this.
 
+### Abstraction zones and protected decisions
+
+Use Derrick Brandt's [zones](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524)
+to check the level expressed by names: overall goal → meaningful tasks → detailed
+mechanisms. Read a caller as a narrative; investigate calls that unexpectedly mix
+these levels. Zones are relative to the task, not three mandatory architectural layers
+or a prescribed verb list. Prefer precise domain vocabulary over `handle` or `process`.
+
+For module boundaries, pair this with [Parnas's information-hiding criterion](https://doi.org/10.1145/361598.361623):
+identify the design decision protected from callers. A readable sequence of task names
+does not by itself establish useful modules. See [extraction guidance](references/ch-extraction.md#abstraction-zones-and-information-hiding)
+for the combined naming and boundary review.
+
 ---
 
 ### Step 4 — Size to Scope
@@ -156,6 +169,8 @@ Match name length to how far the name must travel.
 | Complex boolean condition | Look for an existing policy owner; consider a named expression or predicate |
 | Variable with long explanatory name | Check scope and responsibility before choosing a rename or extraction |
 | Class is hard to name | Investigate data, invariants, lifecycle, and independently meaningful responsibilities |
+| Caller mixes goals with implementation details | Check abstraction zones; identify a meaningful task or existing owner before extracting |
+| Module name describes only a processing stage | Identify the design decision it hides and what callers must know |
 | Repeated `as_X()` conversion method | Signal for a whole value object type |
 | Name is fine in its file, confusing outside | Add context via import alias or rename |
 
@@ -182,6 +197,8 @@ Keep the current structure or try a smaller change when extraction does not help
 - [ ] Does the length match the scope (travel distance)?
 - [ ] Does it use domain or team vocabulary (not invented jargon)?
 - [ ] Is it distinguishable from nearby names?
+- [ ] Does it express the level of abstraction expected by its callers?
+- [ ] For a module boundary, can we identify its protected decision and name its offered capability?
 
 ### Rename Readiness
 - [ ] Is this name safe to rename (not public API, not reflection-referenced)?

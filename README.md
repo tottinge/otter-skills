@@ -12,7 +12,7 @@ The repository is both a plugin marketplace and a directly installable Agent Ski
 | `story-splitting-for-delivery` | Split work through progressive admission: start closed, admit one case, default-reject the rest |
 | `user-pov-sliced-stories` | Format chosen slices as **User invokes** / **User uses result** |
 | `unit-testing` | Protect evidence-backed behavioral rules with safe, isolated FIRST microtests |
-| `representation-refactor-review` | Review through the Eight Code Virtues, including ZOM representation drift |
+| `representation-refactor-review` | Review representation, modularity, and pattern alternatives through the Eight Code Virtues |
 | `code-object-naming` | Improve code-object names using the naming short-guide workflow |
 | `legacy-code-safety` | Infer rules from callers and callees, contain effects, and prove protection before risky changes |
 

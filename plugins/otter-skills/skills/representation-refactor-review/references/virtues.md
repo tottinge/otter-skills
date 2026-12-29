@@ -113,7 +113,7 @@ including existing code and callers, rather than counting only changed lines or 
   poor incumbent design. Structural reduction informs Simple; the overall decision balances all
   peer virtues, so a gain in Clear, Easy, Developed, or Coherent can justify added structure.
 - Account for the incumbent's mechanism before interpreting a count change. Trace how both
-  designs handle the same information and responsibility: a Command construction call can replace
+  designs handle the same information and responsibility: constructing a coherent owner can replace
   parameter forwarding, flags, dictionaries, partials, lambdas, and a runner's interpretation of
   their combinations. Explain even net syntax deltas; they do not count new responsibilities.
   Gathering that varied coordination under one owner can improve Simple as well as Developed,

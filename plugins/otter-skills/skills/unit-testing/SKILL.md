@@ -105,6 +105,10 @@ state and choose a smaller behavior; never start another concern with the suite 
   lifecycle.
 - Keep tests one-behavior, diagnostic, deterministic, and resilient under behavior-preserving
   refactoring. Do not weaken or rewrite existing tests merely to restore green.
+- At a module boundary, test its public promises while allowing its protected implementation
+  decision to change. Focused tests inside the owner can protect detailed rules; consumer tests
+  should not duplicate private layout, algorithm, or incidental sequencing. For a boundary design
+  concern, use [the modularity review](../representation-refactor-review/references/modularity.md).
 - Extract logic into a microtestable boundary when that improves the design; do not add tests for
   trivial wiring, accessors, generated code, or declarative configuration without a contract.
 
