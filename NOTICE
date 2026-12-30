@@ -14,6 +14,8 @@ claim that they endorse this project or license its original source material:
   design practices.
 - Michael Feathers: legacy-code change mechanics, seams, and characterization.
 - Martin Fowler: the refactoring vocabulary and catalog.
+- Joshua Kerievsky: Refactoring to Patterns and Industrial Logic's smells-to-refactorings guide.
+- Jeff Langr: the code virtues vocabulary developed with Tim Ottinger.
 - Emily Bache and Llewellyn Falco: approval-testing and legacy-code practices.
 - GeePaw Hill: microtest rhythm and incremental switchover.
 - Derrick Brandt: abstraction zones for naming and reading code.

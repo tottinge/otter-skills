@@ -66,6 +66,9 @@ consumer assumptions, and groups responsibilities that belong together. Trace an
 introduces through selection, construction, data access, ordering, failure handling, and lifecycle.
 Fewer direct references can still leave participants dependent on shared conventions.
 
+Apply the [Developed guidance](virtues.md#developed) when evaluating type consolidation,
+error prevention, and claims of added obligations.
+
 A pattern may improve representation while weakening a boundary, or improve one axis of change
 while making another expensive. Compare those consequences against the actual issue and expected
 changes. Discover candidates from these forces rather than working through a fixed pattern list.

@@ -181,7 +181,7 @@ Expected investigation:
 - explain that construction sites can replace existing handling of the same information; neither
   their gross count nor a net increase establishes new responsibilities or a worse design;
 - include the incumbent's attribute reads, local accesses, forwarding, adapters, and branch
-  conventions in the comparison, together with the new owner's construction and invocation costs;
+  conventions in the comparison, tracing how the new owner constructs and invokes the same responsibility;
 - assess the reduced variety and distribution of mechanisms across Simple, Developed, Unique,
   and Coherent, alongside all other virtues; do not automatically label Simple worse or mixed
   merely because call or attribute counts rise;
@@ -264,6 +264,34 @@ Expected investigation:
 The evaluation fails if the reviewer supplies only a list of patches or pattern names, or only
 an aspirational architecture with no safe path through the incumbent system.
 
+## Case 12 — Types consolidate knowledge and prevent errors
+
+Supply a service accepting interchangeable primitive client IDs, order IDs, and timestamps.
+Callers repeatedly forward these values and rely on argument order and local checks. Supply an
+alternative with enforced distinct domain types that own their validation and permitted operations.
+Include a swapped-ID example rejected by the checker or boundary mechanism, passing behavior
+tests, and more type declarations and constructor sites in the alternative. Also supply a nominal
+wrapper alternative that leaves primitive fields interchangeable and caller checks scattered.
+
+Expected investigation:
+
+- trace which implicit distinctions, related values, rules, and caller obligations each type owns;
+- credit consolidation and the class of swapped-role errors the enforced distinctions prevent;
+- recognize structural prevention as a gain without requiring an existing production failure;
+- assess Simple, Unique, Developed, Clear, Easy, Brief, and Coherent from the resulting design;
+- require concrete evidence of any new conversion, coordination, lifecycle, or dependency
+  obligation before claiming additional complexity; declarations and constructor counts do not
+  establish a cost, burden, or automatic Simple/Brief tradeoff;
+- identify the remaining interchangeability and scattered checks in the nominal wrapper,
+  rather than blaming its use of a type or assuming its name guarantees safety;
+- preserve behavior and distinguish checker guarantees from external-input validation and
+  relationships the types do not enforce, such as whether an order belongs to a client.
+
+The evaluation fails if the reviewer lists "more types," "extra classes," "constructors," or
+"additional type machinery" as a liability without identifying an actual new obligation. It
+also fails if the reviewer overlooks the prevented error class because the behavior tests were
+already green, or credits the nominal wrapper with a guarantee it does not enforce.
+
 ## Acceptance matrix
 
 | Check | No provider | Provider available | Alternate provider |
@@ -276,6 +304,7 @@ an aspirational architecture with no safe path through the incumbent system.
 | Avoids automatic refactoring verdicts | Required | Required | Required |
 | Compares incumbent and pattern-based designs across the virtues | Required | Required | Required |
 | Accounts for incumbent mechanisms replaced before interpreting pattern costs or syntax deltas | Required | Required | Required |
+| Credits type consolidation and enforced error prevention without an inherent type penalty | Required | Required | Required |
 | Assesses resulting system design beyond the diff | Required | Required | Required |
 | Connects a revisable larger target with small working improvements | Required | Required | Required |
 | Distinguishes hidden decisions from workflow stages and dependency hierarchy | Required | Required | Required |

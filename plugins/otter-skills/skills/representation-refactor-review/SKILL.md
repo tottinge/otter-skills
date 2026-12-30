@@ -55,6 +55,8 @@ Load only what the request needs:
 | Need | Read |
 | --- | --- |
 | Virtue definitions or the improvement test | [`references/virtues.md`](references/virtues.md) |
+| Connecting an observed smell to its error risks, virtues, and conditional remedies | [`references/smell-catalog.md`](references/smell-catalog.md) |
+| Choosing a named refactoring, checking its tradeoffs, or explaining a sequence's virtue effects | Relevant entries in [`references/refactoring-catalog.md`](references/refactoring-catalog.md) |
 | Data clusters, value objects, class extraction, or class splitting | [`references/class-boundaries.md`](references/class-boundaries.md) |
 | Module boundaries, hidden decisions, interface leaks, or change propagation | [`references/modularity.md`](references/modularity.md) |
 | Exploring alternatives after identifying a representation, modularity, structure, coupling, or cohesion issue | [`references/pattern-evaluation.md`](references/pattern-evaluation.md) |
@@ -93,12 +95,20 @@ an explicit skill/provider evaluation or substitution.
    contracts that make callers infer meaning from types or result shapes. Establish structural,
    coupling, or cohesion concerns through the affected responsibilities and interactions.
 7. Separate observation, inference, and action. Provider output is evidence, never a diagnosis.
+   Explain the error invitation: which misunderstanding, incomplete update, invalid operation,
+   or inconsistent assumption the representation makes easier. Connect it to specific virtues;
+   distinguish a future maintenance risk from a demonstrated current failure. When a smell helps
+   identify remedies, consult the relevant catalog entry and compare its conditional candidates.
 8. Form or revisit the larger target design from the observed forces. Map the incumbent mechanisms
    for the affected responsibilities to concrete alternatives, considering relevant patterns and
    how they work together. Compare complete designs across Working and the peer virtues. Choose
    a target and the next small working steps; explain how they improve the incumbent and test or
    advance that target. Revisit both levels as evidence changes.
    Leave a concern out if no concrete improvement is justified.
+9. For each proposed or implemented step, connect the mechanism removed or protected to its
+   expected virtue gain, possible peer loss, and behavioral protection. Reassess the actual
+   resulting design after an implemented step. A smell label or completed named refactoring
+   alone does not establish improvement; use the catalogs as choices rather than a checklist.
 
 ## Evidence-provider contract
 
@@ -171,14 +181,21 @@ of existing work from added coordination or indirection. Charge genuine new mach
 eliminated machinery and mechanism variety. A class that merely wraps the old protocol has a
 different effect from one that replaces it; neither the pattern name nor raw deltas decide.
 
+Credit type consolidation and error prevention; require a concrete new obligation for any claimed
+burden. Declarations and constructors are not inherent costs. Apply the
+[Developed guidance](references/virtues.md#developed).
+
 Recommend the pattern-based design when it fits the virtues better overall. Explain which existing
 decisions, coordination, or primitive representations it replaces and what structure it introduces.
-Pattern recognition alone does not establish a benefit, and extra types alone do not establish a
-cost that outweighs it. Choose the more virtuous target design, then plan small diffs toward it,
+Pattern recognition alone does not establish a benefit. Choose the more virtuous target design,
+then plan small diffs toward it,
 each leaving the system working and tested. Small steps do not require retaining the incumbent
 architecture.
 
 ### Preserve knowledge across boundaries
+
+Use [S39: Disguising and Unmasking](references/smell-catalog.md#s39) for the diagnostic,
+conditional remedies, and boundary qualifications.
 
 Trace a distinction from the producer that knows it to the consumer that needs it. Flag cases
 where the producer drops or disguises that distinction and the consumer has to reconstruct it
@@ -219,9 +236,9 @@ priority sections:
 - Location: [file:line]
 - Virtues under pressure: ...
 - Observation: what the code demonstrates
-- Inference: why that indicates representation pressure
+- Inference: the error opportunity this representation creates, and the supporting evidence or uncertainty
 - Action: target design, the incumbent mechanisms it replaces, and the next small refactoring step
-- Why necessary: maintenance or behavioral consequence
+- Why necessary: how the step reduces that error opportunity, expected virtue gains, and material peer tradeoffs
 ```
 
 Every finding needs all six fields. P1 threatens Working or Unique; P2 seriously pressures Simple,

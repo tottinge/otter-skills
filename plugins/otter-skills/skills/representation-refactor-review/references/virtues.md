@@ -38,6 +38,33 @@ design patterns. Existing code and familiar idioms have no presumption of good d
 a pattern-based alternative when it improves the virtues overall; distinguish the target design
 from the small, working, tested steps used to reach it.
 
+### Why these virtues matter: invitations to error
+
+Each virtue reduces opportunities for particular mistakes. A deficit can leave software working
+today while making the next misunderstanding, incomplete edit, or invalid operation easier.
+Explain that causal connection before prescribing a refactoring. The accounts below are this
+project's design reasoning, informed by the virtues and Tim Ottinger's maintenance-risk examples;
+they are not measured defect probabilities or claims that every smell is already a bug.
+
+| Virtue    | When it is missing, what mistake becomes easier?                                                                                          | What a better representation protects                                                                                                                      |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Working   | Shipping an incorrect result, broken boundary case, or regression without noticing; adding errors upon errors.                            | Behavioral promises are met, with evidence capable of contradicting the implementation                                                                     |
+| Unique    | Updating some restatements of a rule and overlooking others, allowing them to diverge as defects                                          | One authoritative rule and derived uses remove parallel maintenance obligations                                                                            |
+| Simple    | Missing a path, interaction, variable state combination, or ordering requirement while tracing complicated machinery                      | Less machinery for the same behavior leaves fewer interactions to reason about and mishandle and fewer state combinations of variables.                    |
+| Clear     | Changing code according to a plausible but false interpretation of its meaning                                                            | Names and structure communicate intent to the actual maintenance audience                                                                                  |
+| Easy      | Omitting a required edit or disturbing unrelated behavior during a legitimate change                                                      | A known change has a discoverable home and a bounded effect                                                                                                |
+| Developed | Swapping same-typed arguments, mixing units or identities, constructing invalid combinations, or bypassing rules, accidental duplications | Domain concepts distinguish meanings and own valid construction and operations                                                                             |
+| Brief     | Overlooking the important difference, check, or action amid repeated plumbing and explanation                                             | High signal makes consequential details visible without concealing behavior                                                                                |
+| Coherent  | Transferring an assumption learned in one part to another where the same vocabulary or form means something different                     | Concepts and contracts reinforce one another; necessary differences are explicit at boundaries; concepts learned in one place can be leveraged elsewhere.\ |
+
+These are overlapping mechanisms, not eight independent defect buckets. Complexity can undermine
+clarity; scattered ownership can undermine Unique and Easy. Name the immediate error invitation
+and the affected peers rather than tagging every finding with every virtue. A missing peer virtue
+threatens future Working; it does not by itself demonstrate a present correctness failure.
+
+For concrete symptoms and conditional remedies, use the
+[smell catalog](smell-catalog.md) and its linked [refactoring catalog](refactoring-catalog.md).
+
 ### Evidence, subjectivity, and judgment
 
 Not all virtues are subjective:
@@ -61,6 +88,11 @@ An observation that a virtue is under pressure **does not prescribe the refactor
 
 The code has to work. Working is not design taste. We may accept a little duplication for clarity or extra lines for ease—we do **not** trade away Working.
 
+**Error invitation:** unsupported confidence lets wrong results, missing cases, and broken
+compatibility pass as successful changes. Evidence must exercise meaningful promises and retain
+independent expected results; green tests that reproduce the implementation's mistake offer weak
+protection. Tests support Working without proving correctness for every input or environment.
+
 "Working" means more than looking plausible. Compilation yesterday, a single green test long ago, or author confidence is weak assurance.
 
 - Prefer fast, useful automated tests run **before and after** changes.
@@ -76,6 +108,12 @@ critical severity.
 ## 2. Unique — *as opposed to duplicated knowledge*
 
 **SPOT (Single Point of Truth):** each piece of knowledge should have **one authoritative representation**. Prefer SPOT over dry "don't repeat text," because the hazard is repeated *truth*, not identical characters.
+
+**Error invitation:** every independently maintained restatement is another place a rule change
+must reach. An incomplete parallel edit produces divergent answers for what should be the same
+decision. Establishing one owner removes that coordination requirement; a shared helper that
+leaves copies of the policy in callers does not. Conversely, unifying independent rules can
+make an intentional change to one silently alter another.
 
 - Two identical values may be different facts that happen to match today—merging them would couple independent change.
 - Duplication is often non-textual: the same rule as calculation, conditional, comment, config, UI list, and test fixture.
@@ -99,6 +137,11 @@ Simple is a **structural** property: the fewest **operators**, **operands**, and
 overall for the required behaviour. Compare designs at the same scope across the affected system,
 including existing code and callers, rather than counting only changed lines or a newly extracted body.
 
+**Error invitation:** extra decisions and interacting state make it easier to overlook a path,
+misread an ordering constraint, or fix one case while breaking another. Reducing the necessary
+machinery reduces those opportunities. Moving branches into helpers may improve Clear without
+reducing total complication; compact syntax can still hide many interacting paths.
+
 - Not familiarity, fashion, or "only elementary features." Those may aid Clear or Coherent; Simple is literal machinery count.
 - A long procedural familiar solution can still be high in operands/ops/paths.
 - Adding another `if` or nested loop may be the smallest patch while increasing overall
@@ -117,7 +160,7 @@ including existing code and callers, rather than counting only changed lines or 
   parameter forwarding, flags, dictionaries, partials, lambdas, and a runner's interpretation of
   their combinations. Explain even net syntax deltas; they do not count new responsibilities.
   Gathering that varied coordination under one owner can improve Simple as well as Developed,
-  Unique, and Coherent. Credit the mechanism eliminated, account for the new owner's machinery,
+  Unique, and Coherent. Credit the mechanism eliminated, trace the resulting responsibilities,
   and distinguish consolidation from a wrapper that leaves the old coordination intact.
 
 **Review implications:** Count operators, operands, paths—make measurable claims about the resulting design. High path complexity is typically P2. Compare the incumbent and alternative at the same scope; fewer changed lines, fewer classes, or familiar syntax do not establish simplicity.
@@ -125,6 +168,11 @@ including existing code and callers, rather than counting only changed lines or 
 ## 4. Clear — *as opposed to puzzling*
 
 Clear code communicates with its **intended readers**. Maintainers are the real audience. Code is always clear to the author at write time; the virtue is clarity for **non-authors** in that audience—not imaginary beginners who know nothing of language, domain, or system.
+
+**Error invitation:** a misleading name or hidden assumption gives a maintainer a credible but
+incorrect model. They may invert a condition, use the wrong unit, or remove a safeguard they
+mistake for redundancy. Judge improvement by what the audience can correctly infer, including
+side effects, failures, and contract limits—not by whether a name sounds pleasant.
 
 - Clarity is contextual and **subjective to the group**.
 - Idioms, domain terms, and local conventions reduce surprise.
@@ -137,6 +185,12 @@ Clear code communicates with its **intended readers**. Maintainers are the real 
 
 Easy is about **change**, not reading. Understandable code can still make an ordinary change hard.
 
+**Error invitation:** a change requiring scattered edits, elaborate setup, or knowledge of private
+decisions invites missed updates and collateral regressions. Trace a concrete likely change:
+what must be discovered, coordinated, and checked? Localizing its decision can remove failure
+opportunities even when each existing function is individually readable. Easy is relative to
+that change and the people, tools, and system doing it.
+
 - Best moment to tend Easy: **just before** a known feature change—refactor so the change fits, then make the change (Beck). That is not speculative futures.
 - Speculative extension points for features that never arrive add structure without benefit and may block the real future.
 - Tables make "one more case" a row, not surgery on control flow.
@@ -148,9 +202,39 @@ Improvements to Easy often improve Simple, Brief, Unique, Clear, or Coherent at 
 
 **Review implications:** Ask what change is imminent and how hard it is. Structure that resists likely change is typically P3 (P2 if change is frequent/imminent). Prefer evidence-backed prep over speculative architecture.
 
+<a id="developed"></a>
 ## 6. Developed — *as opposed to primitive*
 
 Programs start from language primitives. As understanding grows, the program should grow **concepts of its own**.
+
+Types consolidate knowledge that primitive representations leave implicit: which values belong
+together, what they mean, which operations are valid, and where rules belong. A type declaration
+is not an inherent cost or burden. Credit the scattered information, duplication, coordination,
+and opportunities for misuse it removes. Charge added complexity only when a concrete new
+obligation is demonstrated, such as a conversion protocol or lifecycle dependency. Count the
+obligation itself; neither the number of types nor their construction establishes one.
+
+**Error invitation:** interchangeable representations admit operations that the domain forbids.
+In `check_status(clientId: int, orderId: int, timestamp: int)`, swapping arguments is still
+type-correct. Distinct `ClientId`, `OrderId`, and `Instant` types can reject those swaps when
+the language and checker enforce their distinction. A mere alias for `int` may not. A parameter
+record or named arguments can improve call-site clarity while still allowing wrong primitive
+values to enter its fields. A developed representation should remove the actual ambiguity.
+
+Own construction, units, invariants, and permitted operations at appropriate boundaries. A
+`Money` value can prevent cross-currency arithmetic; a state model can exclude impossible flag
+combinations. These protections require effective validation and encapsulation, not just class
+names. Dynamic languages can use distinct wrappers and boundary checks; static types still
+need runtime validation for external inputs. Preserve accepted behavior during refactoring;
+rejecting previously accepted inputs is a separately justified contract change. Domain types
+cannot by themselves prove that an order belongs to a client: that relationship needs its own
+enforced rule. Developed includes functions, modules, collections, and tables that own concepts,
+as well as use of a type system.
+
+Type safety prevents whole classes of errors by excluding invalid programs or states. That is
+a design gain even when no existing test demonstrates a bug: callers no longer need to remember
+the distinction or repeatedly test combinations the representation makes impossible. Tests still
+check behavior and boundary validation; credit the prevention separately from test coverage.
 
 - Prefer developed concepts that own rules and behavior over repeatedly reconstructing those
   concepts through primitives, flags, loops, and conditionals throughout the system.
@@ -166,6 +250,11 @@ Programs start from language primitives. As understanding grows, the program sho
 
 Brief means high **signal-to-noise** for the same behaviour and information—not fewest characters, not code golf.
 
+**Error invitation:** repetitive plumbing consumes attention and conceals the one line that
+differs or the check that is missing. Removing noise makes those details easier to notice.
+Deleting explanatory names, explicit effects, or useful intermediate results can instead hide
+the information needed to avoid mistakes. Brevity earns its value through retained signal.
+
 - Cryptic short code fails Clear/Easy and is not a win.
 - Denser idioms (filter, comprehension, map) can replace loops/collectors and be *easier* to grasp at a glance.
 - Small functions replace repeated explanation; better representations delete whole categories of plumbing.
@@ -176,6 +265,12 @@ Brief means high **signal-to-noise** for the same behaviour and information—no
 ## 8. Coherent — *as opposed to contradictory dialects*
 
 **Coherence** is how far concepts, vocabulary, abstractions, architecture, patterns, and representations **reinforce** one another.
+
+**Error invitation:** maintainers reuse what they learned elsewhere. If the same status, unit,
+name, or operation follows conflicting conventions, that useful transfer becomes a trap: a
+caller may assume the wrong failure behavior or state meaning. Reinforce shared semantics and
+make necessary translations explicit. Separate bounded contexts can legitimately use different
+models; forcing them together can introduce rather than remove errors.
 
 - In a coherent system, learning compounds: understanding one part helps elsewhere.
 - Names stay consistent; similar relationships use similar forms; new work strengthens the system's language rather than inventing a local dialect.
@@ -208,8 +303,10 @@ Moving comment knowledge into names/types/functions improves Unique, Clear, Simp
 2. Start from code involved in the **real** change. Search names/terms; find constants, enums, branches, structures, tests; look for traveling values; learn local vocabulary; use history when helpful.
 3. Inspect comments (restate? obsolete? promotable to code? indispensable rationale? temporary scaffolding?).
 4. Ask whether the concept has **one owner**. Prefer the smallest representation that gives it one.
-5. Separate observation / inference / proposed action; name virtues under pressure and tradeoffs.
-6. Small behaviour-preserving steps; tests green; structural and behavioural steps separately verifiable. Use `atomic-commit` for commit boundaries. Strengthen safety evidence before broad refactoring.
+5. Separate observation / inference / proposed action. State the error invitation, the virtues
+   under pressure, and how a candidate removes that opportunity. Consult the
+   [smell catalog](smell-catalog.md) for conditional alternatives; a smell name alone is no verdict.
+6. Small behaviour-preserving steps; tests green; structural and behavioural steps separately verifiable. At each step, name the virtue gain, possible loss, and behavioral protection. Use `atomic-commit` for commit boundaries. Strengthen safety evidence before broad refactoring.
 7. Re-evaluate with the improvement test. If not better overall—revert.
 
 ---

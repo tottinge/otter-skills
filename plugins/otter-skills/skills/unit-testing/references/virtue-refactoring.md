@@ -4,6 +4,15 @@ Refactor toward named virtues while green. Working is non-negotiable; Unique, Si
 Developed, Brief, and Coherent are peers. Do not pursue fewer lines at the expense of behavior or
 an understandable representation.
 
+Use the [canonical virtue definitions and error mechanisms](../../representation-refactor-review/references/virtues.md)
+to explain why a proposed improvement matters. A peer deficit can invite mistakes without
+demonstrating a current bug. When choosing a structural move, consult the relevant
+[smell entry](../../representation-refactor-review/references/smell-catalog.md) and its conditional
+[refactoring candidates](../../representation-refactor-review/references/refactoring-catalog.md).
+For each step name the error opportunity reduced, expected virtue gain, possible peer loss,
+and behavioral evidence; assess the actual result while green. Catalog consultation need not
+turn a routine local refactoring into a broad review.
+
 The virtues assess the state of the system's internal design after each change, including affected
 existing code and callers. Minimal Green is an implementation step; a small diff does not establish
 a good stopping design. During Refactor, assess the resulting system against its prior state and
@@ -24,6 +33,10 @@ for the parameters, flags, adapters, forwarding, and decisions gathered or elimi
 owner before treating its construction calls or attribute accesses as added complication. Compare
 the complete mechanisms serving the same behavior; a wrapper retaining the old machinery is a
 different result from replacing it with one developed concept.
+
+Credit types for consolidated knowledge and prevented errors. Declarations and constructors are
+not inherent costs; any claimed burden needs a concrete new obligation. Tests check behavior and
+boundaries alongside these structural guarantees.
 
 - **Unique / SPOT:** keep each fact or algorithm in one authoritative home; distinguish shared
   knowledge from coincidentally similar code before consolidating it.
