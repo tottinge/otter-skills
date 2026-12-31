@@ -1,26 +1,37 @@
 # Representation review evaluation
 
-This is the first runnable case for the representation rubric: type consolidation
-(Case 12 in the skill's evaluation reference). It follows the existing legacy-code-safety
+These runnable cases exercise the representation rubric's type consolidation and
+consequence-based priority guidance (Cases 12 and 13 in the skill's evaluation
+reference). They follow the existing legacy-code-safety
 evaluation's separation of fixture checks, provenance, and human semantic review.
-It prepares paired read-only tasks; it does not launch agents or measure their usage.
+The harness prepares paired read-only tasks; it does not launch agents or measure their usage.
 
 Check the fixture:
 
 ```bash
 python3 evals/representation-refactor-review/evaluate.py check
+python3 evals/representation-refactor-review/evaluate.py check --case priority-consequences
 ```
 
-The seven assertions cover compatible public results and invalid-input rejections,
+The default `type-consolidation` case's seven assertions cover compatible public results and invalid-input rejections,
 internal role swaps accepted by two designs and rejected by the third, and the
 limits of that enforcement. These are fixture assertions, not agent scores.
 The operations model representation only; they do not query or cancel real orders.
+
+The `priority-consequences` case's four assertions cover duplicated display text,
+correct forwarding by four current adapters, reversed IDs resolving a different
+valid record, and the limits of positive-integer checks. The prompt establishes
+that the text has no machine consumers and that both a heading edit and another
+adapter are planned. Review criteria require consequence-based ordering while
+distinguishing a credible risk from an observed incident. No particular P-number
+is required when the reasoning supports the relative priority.
 
 Prepare a pair with no skill in the baseline and the current source skill in the
 candidate:
 
 ```bash
 python3 evals/representation-refactor-review/evaluate.py prepare .eval-results/representation-first
+python3 evals/representation-refactor-review/evaluate.py prepare .eval-results/representation-priority --case priority-consequences
 ```
 
 To compare rubric revisions, supply a complete previous skill directory:
@@ -28,6 +39,10 @@ To compare rubric revisions, supply a complete previous skill directory:
 ```bash
 python3 evals/representation-refactor-review/evaluate.py prepare .eval-results/representation-revisions --baseline-skill /path/to/previous/representation-refactor-review
 ```
+
+`--case` also applies to revision comparisons. Use a distinct output directory
+for each case and repetition. Each run snapshots its own criteria and provenance;
+finalization uses those snapshots rather than assuming a particular case.
 
 Use the same model, settings, tool access, and completion budget for both arms,
 with independent fresh sessions. Give each session only its own `prompt.md` and

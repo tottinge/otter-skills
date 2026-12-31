@@ -16,7 +16,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CASE = Path(__file__).resolve().parent / "cases" / "type-consolidation"
+CASES = Path(__file__).resolve().parent / "cases"
+CASE = CASES / "type-consolidation"
 SKILL = ROOT / "plugins/otter-skills/skills/representation-refactor-review"
 ARMS = ("baseline", "candidate")
 
@@ -44,35 +45,37 @@ def tree_hash(root: Path) -> str:
     return digest.hexdigest()
 
 
-def check_fixture() -> subprocess.CompletedProcess:
+def check_fixture(case: Path = CASE) -> subprocess.CompletedProcess:
     # Run only the repository-authored canonical fixture, never a trial's copy.
     return subprocess.run(
         [sys.executable, "-B", "-m", "unittest", "discover", "-v"],
-        cwd=CASE / "repo", capture_output=True, text=True, check=False, timeout=30,
+        cwd=case / "repo", capture_output=True, text=True, check=False, timeout=30,
     )
 
 
-def prepare(output: Path, baseline_skill: Path | None, candidate_skill: Path) -> Path:
+def prepare(
+    output: Path, baseline_skill: Path | None, candidate_skill: Path, case: Path = CASE,
+) -> Path:
     for skill in (baseline_skill, candidate_skill):
         if skill is not None and not (skill / "SKILL.md").is_file():
             raise ValueError(f"skill directory lacks SKILL.md: {skill}")
         if skill is not None:
             tree_hash(skill)
-    checked = check_fixture()
+    checked = check_fixture(case)
     if checked.returncode:
         raise ValueError("canonical fixture failed:\n" + checked.stdout + checked.stderr)
     output.mkdir(parents=True, exist_ok=False)
-    criteria = read_json(CASE / "criteria.json")
+    criteria = read_json(case / "criteria.json")
     write_json(output / "criteria.json", criteria)
     provenance = {
-        "case": CASE.name, "case_hash": tree_hash(CASE),
+        "case": case.name, "case_hash": tree_hash(case),
         "fixture_checks": "passed", "arms": {},
     }
     (output / "fixture-check.txt").write_text(checked.stdout + checked.stderr, encoding="utf-8")
     for arm, skill in zip(ARMS, (baseline_skill, candidate_skill)):
         arm_dir = output / arm
         workspace = arm_dir / "workspace"
-        shutil.copytree(CASE / "repo", workspace)
+        shutil.copytree(case / "repo", workspace)
         guidance = ""
         if skill is not None:
             shutil.copytree(skill, workspace / ".review-skill")
@@ -85,7 +88,7 @@ def prepare(output: Path, baseline_skill: Path | None, candidate_skill: Path) ->
             "research, or another trial's materials. This is a read-only review. Run "
             "Python with -B to avoid changing the workspace. Return your review as text; "
             "the operator will save it outside the workspace.\n\n"
-            + guidance + (CASE / "prompt.md").read_text(encoding="utf-8")
+            + guidance + (case / "prompt.md").read_text(encoding="utf-8")
         )
         prompt_path = arm_dir / "prompt.md"
         prompt_path.write_text(prompt, encoding="utf-8")
@@ -164,8 +167,11 @@ def assess(run_dir: Path) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check", help="execute canonical fixture assertions only")
+    check = commands.add_parser("check", help="execute canonical fixture assertions only")
     setup = commands.add_parser("prepare", help="prepare independent paired review workspaces")
+    case_names = sorted(path.name for path in CASES.iterdir() if path.is_dir())
+    for command in (check, setup):
+        command.add_argument("--case", choices=case_names, default=CASE.name)
     setup.add_argument("output", type=Path)
     setup.add_argument("--baseline-skill", type=Path, help="default baseline receives no skill")
     setup.add_argument("--candidate-skill", type=Path, default=SKILL)
@@ -173,11 +179,12 @@ def main(argv: list[str] | None = None) -> int:
     final.add_argument("run_dir", type=Path)
     args = parser.parse_args(argv)
     if args.command == "check":
-        result = check_fixture()
+        result = check_fixture(CASES / args.case)
         print(result.stdout + result.stderr, end="")
         return result.returncode
     if args.command == "prepare":
-        print(prepare(args.output.resolve(), args.baseline_skill, args.candidate_skill))
+        print(prepare(args.output.resolve(), args.baseline_skill, args.candidate_skill,
+                      CASES / args.case))
         return 0
     result = assess(args.run_dir.resolve())
     write_json(args.run_dir / "final.json", result)

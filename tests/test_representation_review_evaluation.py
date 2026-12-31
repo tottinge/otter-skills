@@ -111,6 +111,49 @@ class RepresentationEvaluationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("TypeError not raised", result.stderr)
 
+    def test_selected_case_has_its_own_code_criteria_and_provenance(self):
+        case = evaluation.CASES / "priority-consequences"
+        output = Path(self.temporary.name) / "priority"
+        evaluation.prepare(output, None, evaluation.SKILL, case)
+        provenance = evaluation.read_json(output / "provenance.json")
+        self.assertEqual(provenance["case"], case.name)
+        self.assertEqual(provenance["case_hash"], evaluation.tree_hash(case))
+        criteria = evaluation.read_json(output / "criteria.json")
+        self.assertIn("priority_order", criteria)
+        self.assertNotIn("consolidation", criteria)
+        for arm in evaluation.ARMS:
+            self.assertTrue((output / arm / "workspace/channels.py").is_file())
+            self.assertFalse((output / arm / "workspace/design_c.py").exists())
+            self.assertIn("rename the display heading", (output / arm / "prompt.md").read_text())
+        result = evaluation.assess(output)
+        self.assertEqual(result["status"], "incomplete")
+        self.assertIn("candidate/priority_order: verdict and concrete evidence are required",
+                      result["incomplete"])
+
+    def test_cli_prepares_the_selected_case(self):
+        output = Path(self.temporary.name) / "cli-priority"
+        result = subprocess.run(
+            [sys.executable, "-B", str(MODULE_PATH), "prepare", str(output),
+             "--case", "priority-consequences"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(evaluation.read_json(output / "provenance.json")["case"],
+                         "priority-consequences")
+
+    def test_priority_fixture_detects_a_new_role_swap_in_a_current_caller(self):
+        fixture = Path(self.temporary.name) / "swapped-caller"
+        shutil.copytree(evaluation.CASES / "priority-consequences/repo", fixture)
+        path = fixture / "channels.py"
+        source = path.read_text()
+        path.write_text(source.replace('check_status(payload["client_id"], payload["order_id"])',
+                                       'check_status(payload["order_id"], payload["client_id"])', 1))
+        result = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover"],
+                                cwd=fixture, capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("test_current_callers_forward_the_intended_roles", result.stderr)
+        self.assertIn("AssertionError", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

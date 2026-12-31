@@ -66,8 +66,9 @@ Run `python3 scripts/update_govkit_manifest.py` after adding or removing a skill
 
 ## Dogfood evaluations
 
-The representation review rubric has a [paired evaluation case](evals/representation-refactor-review/README.md)
-for type consolidation, runtime role enforcement, and unsupported type penalties.
+The representation review rubric has [paired evaluation cases](evals/representation-refactor-review/README.md)
+for type consolidation, runtime role enforcement, unsupported type penalties, and
+consequence-based priority.
 It provides executable fixtures and a prepare/finalize protocol for human-reviewed
 trials. It does not launch agents or estimate efficiency.
 
