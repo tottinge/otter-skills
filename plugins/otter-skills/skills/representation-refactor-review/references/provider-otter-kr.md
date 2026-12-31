@@ -69,6 +69,9 @@ After reading the packet, request a narrower focused operation only when its evi
 | --- | --- | --- |
 | repeated helpers or structures | `python.duplicates.compact` | Are these structurally repeated candidates? |
 | repeated parameter/field groups | `python.groups` | Which ordered groups recur and where? |
+| argument bundles, reconstruction, or return-shape changes | `python_function_profiles` | Which exact functions call, construct, unwrap, or return the representation? |
+| state and behavior appear to have different owners | `python_class_profile` | Which direct methods access declared fields and other receiver attributes? |
+| method or property consumers need investigation | `python_names` | Where do matching attribute reads, writes, and deletes occur? |
 | traveling variables | `python.variable_cluster` | Which names, scopes, guards, and construction sites co-occur? |
 | carrier construction or mutation | `python.object_lifecycle` | How is the carrier built, changed, aliased, or transitioned? |
 | repeated guard predicates | `python.carrier_guards` | Which guard shapes and effects recur? |
@@ -77,6 +80,44 @@ After reading the packet, request a narrower focused operation only when its evi
 
 Do not run every operation by default. A focused query should answer a live question raised by the
 baseline or source reading.
+
+## Focused function, class, and boundary evidence
+
+Use the typed profile tools with repository-relative paths and exact dotted qualified names.
+`python_function_profiles` accepts 1–16 targets and parses each selected file once. Select only
+the functions implicated by the packet; do not make a whole-repository profile the default.
+
+- `call_sites` preserves callee expressions and supplied positional, starred, keyword, and
+  unpacked arguments. Use it to locate primitive forwarding, construction, or reconstruction.
+  It does not bind arguments to parameters or resolve receiver types and dispatch. Source order
+  is not execution order, especially for nested calls.
+- `return_sites` preserves explicit returned expressions, distinguishing a bare return from
+  `return None`. Use it to inspect output shapes and facts retained or obscured at boundaries.
+  It does not determine reachability, guard paths, runtime result types, or implicit fall-through.
+- `python_class_profile` adds `receiver_attribute_accesses` alongside the declared-field view.
+  This includes unannotated receiver attributes and direct reads, writes, and deletes. An access
+  may name a field, property, or method; a read of a container does not establish whether its
+  contents mutate. Aliases, deeper hops, and reflective access require source inspection. An
+  empty view does not prove that the class has no state.
+- `python_names` includes attribute occurrences, helping locate consumers used only through an
+  object. Matching names do not establish definition identity. Use reference-aware tools such
+  as Serena when identity or mechanical edits matter. Distinct neighborhood edge reasons may
+  describe one neighbor; they are not independent semantic dependencies.
+
+Keep profiles bounded: function streams retain at most 16 sites, calls at most 16 arguments,
+and normalized expressions at most 256 characters. Class profiles retain 8 methods by default,
+up to 16. Inspect each stream's independent counts and truncation flags, `methods_truncated`,
+`match_status`, warnings, and source locations. Truncated expressions may be incomplete syntax.
+When composing tool output, retain that metadata and expose only question-relevant streams;
+additive evidence can enlarge context even when a query is bounded. Reuse an unchanged captured
+result within the task; refresh affected evidence after material source edits.
+
+Function-profile call and return streams also accompany source-identified design snapshots,
+enabling inspection of captured working-tree or committed code. Preserve source identities and
+compare equivalent complete scopes. Apply [Developed's consolidation accounting](virtues.md#developed) when interpreting
+constructor calls. Connect a producer's return to its consumers by inspecting both sides;
+the streams do not supply automatic producer-to-consumer dataflow or prove a smell/refactoring.
+Use source and behavioral tests to establish evaluation order, guarantees, and compatibility.
 
 ## Structural evidence interpretation
 

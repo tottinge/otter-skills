@@ -13,10 +13,13 @@ python3 evals/representation-refactor-review/evaluate.py check
 python3 evals/representation-refactor-review/evaluate.py check --case priority-consequences
 ```
 
-The default `type-consolidation` case's seven assertions cover compatible public results and invalid-input rejections,
+The default `type-consolidation` case's nine tests cover compatible public results and invalid-input rejections,
 internal role swaps accepted by two designs and rejected by the third, and the
 limits of that enforcement. These are fixture assertions, not agent scores.
 The operations model representation only; they do not query or cancel real orders.
+The factory retrieves all raw fields before validation, preserving missing-key precedence;
+the tests also protect validation order and messages for complete but invalid payloads. The
+frozen comparison run below retains its original, earlier fixture and recorded source hashes.
 
 The `priority-consequences` case's four assertions cover duplicated display text,
 correct forwarding by four current adapters, reversed IDs resolving a different

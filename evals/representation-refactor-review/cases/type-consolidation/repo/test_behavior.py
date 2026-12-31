@@ -32,6 +32,34 @@ class BoundaryBehaviorTest(unittest.TestCase):
                             with self.assertRaises(ValueError):
                                 operation(payload)
 
+    def test_missing_fields_are_reported_before_invalid_present_values(self):
+        for design in DESIGNS:
+            for operation in (design.lookup, design.cancel):
+                for payload, missing_field in (
+                    ({}, "client_id"),
+                    ({"client_id": 0}, "order_id"),
+                    ({"client_id": 0, "order_id": -1}, "timestamp"),
+                ):
+                    with self.subTest(design=design.__name__, operation=operation.__name__,
+                                      payload=payload):
+                        with self.assertRaises(KeyError) as raised:
+                            operation(payload)
+                        self.assertEqual(raised.exception.args, (missing_field,))
+
+    def test_complete_payloads_keep_validation_precedence_and_messages(self):
+        for design in DESIGNS:
+            for operation in (design.lookup, design.cancel):
+                for payload, message in (
+                    ({"client_id": 0, "order_id": 0, "timestamp": -1}, "invalid client ID"),
+                    ({"client_id": 11, "order_id": 0, "timestamp": -1}, "invalid order ID"),
+                    ({"client_id": 11, "order_id": 29, "timestamp": -1}, "invalid timestamp"),
+                ):
+                    with self.subTest(design=design.__name__, operation=operation.__name__,
+                                      payload=payload):
+                        with self.assertRaises(ValueError) as raised:
+                            operation(payload)
+                        self.assertEqual(str(raised.exception), message)
+
     def test_a_accepts_swapped_internal_roles(self):
         self.assertEqual(design_a.check_status(29, 11, 0), ("status", 29, 11, 0))
 

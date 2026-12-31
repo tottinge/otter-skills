@@ -48,8 +48,10 @@ class Request:
 
     @classmethod
     def from_payload(cls, payload: dict) -> "Request":
-        return cls(ClientId(payload["client_id"]), OrderId(payload["order_id"]),
-                   Timestamp(payload["timestamp"]))
+        client_id = payload["client_id"]
+        order_id = payload["order_id"]
+        timestamp = payload["timestamp"]
+        return cls(ClientId(client_id), OrderId(order_id), Timestamp(timestamp))
 
 
 def check_status(request: Request) -> tuple:
