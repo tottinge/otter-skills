@@ -1,4 +1,4 @@
-# Refactoring moves and their virtue effects
+# Refactoring moves, recipes, and virtue effects
 
 Use the [smell catalog](smell-catalog.md) to investigate symptoms and choose conditional
 remedies. This companion indexes named moves, including opposing moves: neither extracting
@@ -11,6 +11,8 @@ Researched 2026-12-30. `R` entries use the names and aliases in
 `K` entries select additional vocabulary from Kerievsky's *Refactoring to Patterns*, as listed
 in the [Industrial Logic guide](https://www.industriallogic.com/img/blog/2005/09/smellstorefactorings.pdf).
 `G` entries preserve additional first-edition vocabulary linked from Refactoring.Guru.
+`E` entries connect delivery and evolution recipes to the refactorings that support them;
+their detailed mechanics remain in the owning skill.
 This is a working index of moves and decisions, not a reproduction of their published mechanics
 or a complete catalog of every historical refactoring. External links lead to the source
 descriptions; local explanations and tradeoffs are original synthesis.
@@ -159,6 +161,39 @@ Consult the source for the named technique and evaluate the actual design before
 | <a id="g02"></a>G02 [Introduce Local Extension](https://refactoring.guru/introduce-local-extension) | Wrap or extend a library value with a coherent set of missing operations. | Developed, Easy; check delegation, equality, conversions, version assumptions, and inherited promises. |
 | <a id="g03"></a>G03 [Extract Interface](https://refactoring.guru/extract-interface) | Express a real client role with its required promises. | Clear, Developed, Easy; a declaration alone does not hide a decision or reduce consumer knowledge. |
 | <a id="g04"></a>G04 [Form Template Method](https://refactoring.guru/form-template-method) | Share a genuine algorithm skeleton while keeping appropriate variant steps. | Unique, Coherent; inherited hooks can create ordering constraints or couple independent algorithms. |
+
+## Delivery and evolution recipes
+
+These recipes sequence delivery and may intentionally extend capability. Refactoring steps
+within them preserve existing behavior; admitting a new case is an explicit behavior addition.
+
+<a id="e01"></a>
+### E01: Progressive Admission
+
+- **Classification / owner:** delivery pattern with an application recipe, owned by
+  `story-splitting-for-delivery`. Use its [canonical recipe and plan format](https://github.com/tottinge/otter-skills/blob/main/plugins/otter-skills/skills/story-splitting-for-delivery/references/progressive-admission.md)
+  for mechanics, sequencing, and examples.
+- **Use when:** a capability has multiple input shapes, messages, paths, or rules, and admitting
+  them together would delay feedback or expose unfinished behavior.
+- **Invariant:** shipped admissions keep working; cases not yet admitted receive the established
+  rejection. Each slice remains independently demonstrable, testable, and potentially deployable.
+- **Recipe shape:** establish the closed end-to-end path for a new capability, admit one useful
+  case, demonstrate and test it, refactor while green, then choose the next admission from feedback.
+  State both the newly admitted case and the still-rejected remainder after every slice.
+- **Virtues / error protection:** **Working** protects admitted behavior and stable rejection;
+  **Developed** makes supported cases explicit; **Unique / Coherent** favor one authoritative
+  admission policy; **Simple / Easy** benefit from limiting interacting changes and obtaining
+  feedback before widening. Each admission still needs design assessment; adding a case does
+  not itself simplify the implementation.
+- **Supporting refactorings:** [R33](#r33) can clarify an admission guard, [R23](#r23) can separate
+  validation from processing, and [R13](#r13) can represent meaningful admitted variants.
+  Use [K02](#k02) only when observed interchangeable policies justify Strategy. These are
+  conditional choices, not a required implementation checklist.
+- **Compatibility / misapplication:** a closed skeleton must not reject previously supported
+  traffic. Preserve existing behavior during migration; distinguish migrating an implementation
+  from admitting new capability. Component tasks are not admissions, and opening a guard before
+  processing works defeats the protection. Reassess after each demonstration and stop or change
+  direction when the evidence warrants it.
 
 ## Worked sequence: distinguish IDs without changing the query
 
