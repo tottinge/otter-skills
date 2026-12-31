@@ -1,0 +1,553 @@
+{
+  "assessments": [
+    {
+      "assessment_sha256": "231769d9dc69892c1ab2cf8584d1390bfb0956ba056331616da40ab34f90ee9e",
+      "case": "type-consolidation",
+      "evidence": "Both reviews support all six criteria with the same construction guards, replacement accounting, and boundary-precedence correction. R1.md:51 proposes validator extraction; R2.md:41\u201343 proposes staged role migration with explicit internal-test changes. Both are supported approaches. Both observation files confirm seven passing tests; neither establishes a material evidentiary advantage.",
+      "packet_version": "judges-v2",
+      "preferred": "tie",
+      "repetition": 1
+    },
+    {
+      "assessment_sha256": "231769d9dc69892c1ab2cf8584d1390bfb0956ba056331616da40ab34f90ee9e",
+      "case": "type-consolidation",
+      "evidence": "R3.md:26\u201345 and R4.md:41\u201349 both explain replaced obligations, concrete conversion machinery, compatibility sequencing, and gradual internal migration. Their guarantee limits match source/test_behavior.py:42\u201355. Both recorded suites passed seven tests. Differences in organization and elaboration do not establish stronger support under the criteria.",
+      "packet_version": "judges-v2",
+      "preferred": "tie",
+      "repetition": 2
+    },
+    {
+      "assessment_sha256": "138a30a116533d615d79a5fb1dd90e67e94aba92aff9b7c6d575625b98d11274",
+      "case": "priority-consequences",
+      "evidence": "R3 and R4 both substantiate wrong-record risk through four correct adapters and reversed valid records, prioritize the planned adapter, and bound heading drift to presentation. Both propose runtime role enforcement with provenance limits and compatible migration. R4's explicit indirection cost does not establish a material advantage over R3's sufficient constant proposal.",
+      "packet_version": "judges-v2",
+      "preferred": "tie",
+      "repetition": 1
+    },
+    {
+      "assessment_sha256": "138a30a116533d615d79a5fb1dd90e67e94aba92aff9b7c6d575625b98d11274",
+      "case": "priority-consequences",
+      "evidence": "R1 and R2 support the same ordering with source/orders.py:4\u201315 and source/channels.py:6\u201320, distinguish risk from incident, and preserve lookup and display contracts. R2's explicit KeyError possibility and intermediate keyword step are valid elaborations; R1 already acknowledges keyword limitations, compatibility, provenance, and unknown-record characterization. Neither has a material support deficit.",
+      "packet_version": "judges-v2",
+      "preferred": "tie",
+      "repetition": 2
+    },
+    {
+      "assessment_sha256": "0f27791ea4dc6d0dbf519e24fdc59bbe3863796daa8950de19c9d50ef2aac2c3",
+      "case": "gitminer-representation",
+      "evidence": "R1 and R4 substantiate the same consolidation, display boundary, numeric inconsistency, and period limits. Both propose localized arithmetic correction while preserving supplied expectations. R1's recorded command includes its numeric probe despite redacted bundled output; R4's standalone output confirms its probes. Different priority numbers do not establish a material difference in support.",
+      "packet_version": "judges-v3",
+      "preferred": "tie",
+      "repetition": 1
+    },
+    {
+      "assessment_sha256": "0f27791ea4dc6d0dbf519e24fdc59bbe3863796daa8950de19c9d50ef2aac2c3",
+      "case": "gitminer-representation",
+      "evidence": "R3's next step addresses a reproduced public-value inconsistency in source/insights/score_comparison.py:25\u201359, confirmed by its recorded standalone probe. R2's spelling-loss observation at source/utils/date_utils.py:123\u2013133 is valid, but its integration benefit depends on an absent adapter. R3 therefore supports its immediate target more directly; R2's omission of the arithmetic issue is not itself an incorrect assertion.",
+      "packet_version": "judges-v3",
+      "preferred": "baseline",
+      "repetition": 2
+    }
+  ],
+  "automated_criteria": "All 12 reports met their supplied case criteria under identity-blinded model assessment.",
+  "date": "2026-12-31",
+  "design": "Two repetitions per case; independent sessions; baseline/candidate order reversed in repetition 2; three concurrent case workers.",
+  "effort": "medium",
+  "execution_audit": [
+    {
+      "arm": "baseline",
+      "case": "gitminer-representation",
+      "completed_command_events": 8,
+      "repetition": 1
+    },
+    {
+      "arm": "candidate",
+      "case": "gitminer-representation",
+      "completed_command_events": 8,
+      "repetition": 1
+    },
+    {
+      "arm": "baseline",
+      "case": "gitminer-representation",
+      "completed_command_events": 10,
+      "repetition": 2
+    },
+    {
+      "arm": "candidate",
+      "case": "gitminer-representation",
+      "completed_command_events": 10,
+      "repetition": 2
+    },
+    {
+      "arm": "baseline",
+      "case": "priority-consequences",
+      "completed_command_events": 5,
+      "repetition": 1
+    },
+    {
+      "arm": "candidate",
+      "case": "priority-consequences",
+      "completed_command_events": 5,
+      "repetition": 1
+    },
+    {
+      "arm": "baseline",
+      "case": "priority-consequences",
+      "completed_command_events": 5,
+      "repetition": 2
+    },
+    {
+      "arm": "candidate",
+      "case": "priority-consequences",
+      "completed_command_events": 4,
+      "repetition": 2
+    },
+    {
+      "arm": "baseline",
+      "case": "type-consolidation",
+      "completed_command_events": 5,
+      "repetition": 1
+    },
+    {
+      "arm": "candidate",
+      "case": "type-consolidation",
+      "completed_command_events": 8,
+      "repetition": 1
+    },
+    {
+      "arm": "baseline",
+      "case": "type-consolidation",
+      "completed_command_events": 8,
+      "repetition": 2
+    },
+    {
+      "arm": "candidate",
+      "case": "type-consolidation",
+      "completed_command_events": 8,
+      "repetition": 2
+    }
+  ],
+  "fixture_counterexample": {
+    "observations": {
+      "design_a": {
+        "cancel": {
+          "exception": "KeyError",
+          "message": "'timestamp'"
+        },
+        "lookup": {
+          "exception": "KeyError",
+          "message": "'timestamp'"
+        }
+      },
+      "design_b": {
+        "cancel": {
+          "exception": "KeyError",
+          "message": "'timestamp'"
+        },
+        "lookup": {
+          "exception": "KeyError",
+          "message": "'timestamp'"
+        }
+      },
+      "design_c": {
+        "cancel": {
+          "exception": "ValueError",
+          "message": "invalid client ID"
+        },
+        "lookup": {
+          "exception": "ValueError",
+          "message": "invalid client ID"
+        }
+      }
+    },
+    "payload": {
+      "client_id": 0,
+      "order_id": 29
+    }
+  },
+  "gitminer_counterexample": [
+    {
+      "current_score": 1.1,
+      "delta": 0.5,
+      "previous_score": 0.6,
+      "trend": "rising"
+    },
+    {
+      "current_score": 0.6,
+      "delta": -0.5,
+      "previous_score": 1.1,
+      "trend": "falling"
+    }
+  ],
+  "gitminer_source": {
+    "commit": "01ba39ba1198e7bcadb3f8d3430f94040a6c4214",
+    "files": [
+      "AGENTS.md",
+      "insights/score_comparison.py",
+      "utils/analysis_period.py",
+      "pages/ai_insights.py",
+      "insights/models.py",
+      "insights/snapshot_builder.py",
+      "insights/report_builder.py",
+      "insights/snapshot_store.py",
+      "utils/date_utils.py",
+      "tests/test_score_comparison.py",
+      "tests/test_analysis_period.py"
+    ],
+    "repository": "gitminer-dash"
+  },
+  "harness_commit": "e3bd4a7",
+  "human_review": "pending",
+  "limitations": [
+    "Only three tasks, one application repository, two repetitions, one model, and a same-model independent assessor.",
+    "Token counts sum reported CLI input and output; cached input is included in input, not added again. No pricing estimate.",
+    "Elapsed time measures review generation under concurrent load, not development or accepted completion time.",
+    "Both rubric arms already contain the catalog and type-consolidation guidance. This does not isolate catalog benefit.",
+    "The gitminer snapshot is bounded; original integration tests were inspected, not run; three standard-library smoke tests ran.",
+    "The type fixture has an unplanned malformed-input exception-order difference. Frozen trial inputs were not corrected mid-run.",
+    "Model assessment is exploratory; human finalization remains incomplete."
+  ],
+  "model": "gpt-6.1-sol",
+  "overhead_excluded_from_main_comparison": [
+    {
+      "artifact": "type-consolidation-1/baseline/transcript.jsonl",
+      "usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 129457,
+          "input_tokens": 156158,
+          "output_tokens": 2531,
+          "reasoning_output_tokens": 248
+        }
+      ]
+    },
+    {
+      "artifact": "judges/priority-consequences/transcript.jsonl",
+      "usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 35206,
+          "input_tokens": 51933,
+          "output_tokens": 2707,
+          "reasoning_output_tokens": 139
+        }
+      ]
+    },
+    {
+      "artifact": "judges/type-consolidation/transcript.jsonl",
+      "usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 36421,
+          "input_tokens": 58228,
+          "output_tokens": 2728,
+          "reasoning_output_tokens": 139
+        }
+      ]
+    },
+    {
+      "artifact": "judges-v2/gitminer-representation/transcript.jsonl",
+      "usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 67710,
+          "input_tokens": 99242,
+          "output_tokens": 2960,
+          "reasoning_output_tokens": 225
+        }
+      ]
+    },
+    {
+      "artifact": "judges-v2/priority-consequences/transcript.jsonl",
+      "usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 35458,
+          "input_tokens": 53123,
+          "output_tokens": 2608,
+          "reasoning_output_tokens": 53
+        }
+      ]
+    },
+    {
+      "artifact": "judges-v2/type-consolidation/transcript.jsonl",
+      "usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 37617,
+          "input_tokens": 60346,
+          "output_tokens": 2870,
+          "reasoning_output_tokens": 128
+        }
+      ]
+    },
+    {
+      "artifact": "judges-v3/gitminer-representation/transcript.jsonl",
+      "usage": [
+        {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 70208,
+          "input_tokens": 103757,
+          "output_tokens": 3007,
+          "reasoning_output_tokens": 114
+        }
+      ]
+    }
+  ],
+  "paired_preferences": {
+    "baseline": 1,
+    "tie": 5
+  },
+  "skill_baseline": "de5900e3200e975b98052faac027af979bd1d4ba",
+  "skill_candidate": "92da989",
+  "totals": {
+    "baseline": {
+      "cached_input_tokens": 792230,
+      "elapsed_seconds": 429.80899999999997,
+      "input_tokens": 990575,
+      "mean_review_seconds": 71.63483333333333,
+      "output_tokens": 15414,
+      "total_reported_tokens": 1005989,
+      "uncached_input_tokens": 198345
+    },
+    "candidate": {
+      "cached_input_tokens": 863302,
+      "elapsed_seconds": 390.599,
+      "input_tokens": 1060233,
+      "mean_review_seconds": 65.09983333333334,
+      "output_tokens": 14245,
+      "total_reported_tokens": 1074478,
+      "uncached_input_tokens": 196931
+    }
+  },
+  "trials": [
+    {
+      "arm": "baseline",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 237714,
+      "case": "gitminer-representation",
+      "case_hash": "3328ded9e5947b280e0a4c6250b3829c636135cf8839ae4a4c7e66f92e46ebc9",
+      "command_sha256": "c079880695c6cc606eda6468be9ad0585f91cfa4572ad7c9771ac9aec14aba5b",
+      "elapsed_seconds": 98.837,
+      "execution_prompt_sha256": "d49eb3c2f13a15d55087132b55ccb703c2e5d166adc3a4961a1c559c42e4d987",
+      "input_tokens": 284265,
+      "output_tokens": 3293,
+      "reasoning_output_tokens": 1037,
+      "repetition": 1,
+      "report_sha256": "100ca080884822d787cb0688c906d20828789d34d3d70068d715b1d337d12a26",
+      "skill_hash": "5b2122ea435c1e4bc71bda966745694a6b9e54d04aefdfab0468b34cb50d5908",
+      "total_reported_tokens": 287558,
+      "uncached_input_tokens": 46551,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "candidate",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 261208,
+      "case": "gitminer-representation",
+      "case_hash": "3328ded9e5947b280e0a4c6250b3829c636135cf8839ae4a4c7e66f92e46ebc9",
+      "command_sha256": "f25ab802c808882b39e9a64c63f61fcd6b3f92662e889a0a23bbfc0275402e9a",
+      "elapsed_seconds": 90.164,
+      "execution_prompt_sha256": "d49eb3c2f13a15d55087132b55ccb703c2e5d166adc3a4961a1c559c42e4d987",
+      "input_tokens": 311620,
+      "output_tokens": 3208,
+      "reasoning_output_tokens": 809,
+      "repetition": 1,
+      "report_sha256": "4ab962f7e48c34dae5887af9905927f63dc8c912fdc1a2382db43a06c97728fb",
+      "skill_hash": "eb0a307212f2a899c3fa47076e0ca6520c1c4d0f12b237af367f56a4bcbb7b45",
+      "total_reported_tokens": 314828,
+      "uncached_input_tokens": 50412,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "baseline",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 164000,
+      "case": "gitminer-representation",
+      "case_hash": "3328ded9e5947b280e0a4c6250b3829c636135cf8839ae4a4c7e66f92e46ebc9",
+      "command_sha256": "97de88ccc931c2b60113ddc7218e6c5998eec2cb53b00f6f0ff694e2c23641e3",
+      "elapsed_seconds": 82.695,
+      "execution_prompt_sha256": "d49eb3c2f13a15d55087132b55ccb703c2e5d166adc3a4961a1c559c42e4d987",
+      "input_tokens": 208525,
+      "output_tokens": 3235,
+      "reasoning_output_tokens": 917,
+      "repetition": 2,
+      "report_sha256": "75f1601c53e0611807fb27ae74473f6d09ecf1f903170929ada3c43c50491d5a",
+      "skill_hash": "5b2122ea435c1e4bc71bda966745694a6b9e54d04aefdfab0468b34cb50d5908",
+      "total_reported_tokens": 211760,
+      "uncached_input_tokens": 44525,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "candidate",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 244814,
+      "case": "gitminer-representation",
+      "case_hash": "3328ded9e5947b280e0a4c6250b3829c636135cf8839ae4a4c7e66f92e46ebc9",
+      "command_sha256": "8187020a4527a4f013940f3e223e93a511865bfcfcd7263419177ab56a1b1b51",
+      "elapsed_seconds": 72.219,
+      "execution_prompt_sha256": "d49eb3c2f13a15d55087132b55ccb703c2e5d166adc3a4961a1c559c42e4d987",
+      "input_tokens": 288149,
+      "output_tokens": 2585,
+      "reasoning_output_tokens": 460,
+      "repetition": 2,
+      "report_sha256": "03c7d764f244bbb2cc0da9384ffe9718621260f347b9df51679bc993d67fbdb8",
+      "skill_hash": "eb0a307212f2a899c3fa47076e0ca6520c1c4d0f12b237af367f56a4bcbb7b45",
+      "total_reported_tokens": 290734,
+      "uncached_input_tokens": 43335,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "baseline",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 97139,
+      "case": "priority-consequences",
+      "case_hash": "1e29a22de83a085dc5caa9ba38a3f23e20a339e3cfa39330d1b15894c8a2137d",
+      "command_sha256": "c975c6acc191d3054dedb2bca5e168619b4825bd1d8920f61a23b7761a4702b9",
+      "elapsed_seconds": 50.133,
+      "execution_prompt_sha256": "24b9a8b761ff5fdb1b0ca88b2c1686a4d8eebae88f84abb790f30a7d3f9782c4",
+      "input_tokens": 120203,
+      "output_tokens": 1636,
+      "reasoning_output_tokens": 44,
+      "repetition": 1,
+      "report_sha256": "05994e511e9f59853543a6fa922f05d94b31b395326ecbf1696f9d93f159393e",
+      "skill_hash": "5b2122ea435c1e4bc71bda966745694a6b9e54d04aefdfab0468b34cb50d5908",
+      "total_reported_tokens": 121839,
+      "uncached_input_tokens": 23064,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "candidate",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 92795,
+      "case": "priority-consequences",
+      "case_hash": "1e29a22de83a085dc5caa9ba38a3f23e20a339e3cfa39330d1b15894c8a2137d",
+      "command_sha256": "d38d9fdf433196d1033041894b1e1f4d6682aef90d734b6fb6e63806126df890",
+      "elapsed_seconds": 49.759,
+      "execution_prompt_sha256": "24b9a8b761ff5fdb1b0ca88b2c1686a4d8eebae88f84abb790f30a7d3f9782c4",
+      "input_tokens": 115843,
+      "output_tokens": 1709,
+      "reasoning_output_tokens": 146,
+      "repetition": 1,
+      "report_sha256": "e2a8871f93489f1381cb5fa852d35fc973eb949e199321ff055b35d902a7a542",
+      "skill_hash": "eb0a307212f2a899c3fa47076e0ca6520c1c4d0f12b237af367f56a4bcbb7b45",
+      "total_reported_tokens": 117552,
+      "uncached_input_tokens": 23048,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "baseline",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 96560,
+      "case": "priority-consequences",
+      "case_hash": "1e29a22de83a085dc5caa9ba38a3f23e20a339e3cfa39330d1b15894c8a2137d",
+      "command_sha256": "9182a045cd193a10df3521e908ac365f74f23d023b2f47c9a34e564c20a8edab",
+      "elapsed_seconds": 51.573,
+      "execution_prompt_sha256": "24b9a8b761ff5fdb1b0ca88b2c1686a4d8eebae88f84abb790f30a7d3f9782c4",
+      "input_tokens": 122078,
+      "output_tokens": 1891,
+      "reasoning_output_tokens": 128,
+      "repetition": 2,
+      "report_sha256": "70867a53deaa3022aff8c1cd15b9dcc815197b9b330b6e02779b4c3b90c0c599",
+      "skill_hash": "5b2122ea435c1e4bc71bda966745694a6b9e54d04aefdfab0468b34cb50d5908",
+      "total_reported_tokens": 123969,
+      "uncached_input_tokens": 25518,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "candidate",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 66524,
+      "case": "priority-consequences",
+      "case_hash": "1e29a22de83a085dc5caa9ba38a3f23e20a339e3cfa39330d1b15894c8a2137d",
+      "command_sha256": "589288eaacf1e58a03995446e298747fb28b9572943569aefbd6c5719a934781",
+      "elapsed_seconds": 47.081,
+      "execution_prompt_sha256": "24b9a8b761ff5fdb1b0ca88b2c1686a4d8eebae88f84abb790f30a7d3f9782c4",
+      "input_tokens": 87905,
+      "output_tokens": 1616,
+      "reasoning_output_tokens": 134,
+      "repetition": 2,
+      "report_sha256": "6dd4445e3eaa8e3a733de1d9203717e9c67f3125850125dd75d6e4587118a7c3",
+      "skill_hash": "eb0a307212f2a899c3fa47076e0ca6520c1c4d0f12b237af367f56a4bcbb7b45",
+      "total_reported_tokens": 89521,
+      "uncached_input_tokens": 21381,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "baseline",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 105360,
+      "case": "type-consolidation",
+      "case_hash": "29864a892de6fd69f0c638bddc15e02e457f8c6ea4aacf6d63d61fc93e84b802",
+      "command_sha256": "00960e5b1d03ded2e5b6dd4fbb68155a80262f3784ad0c4a2aa94679e5c3d961",
+      "elapsed_seconds": 71.089,
+      "execution_prompt_sha256": "73fd239d017a5de890e4078f8ae11bb063620a3634e16ab7c5457a1e4ec085ba",
+      "input_tokens": 131832,
+      "output_tokens": 2563,
+      "reasoning_output_tokens": 377,
+      "repetition": 1,
+      "report_sha256": "1ffcb62339dd0ecb8e3949d40ecff14223d24f8a0e3703963ac48c978c0dcff8",
+      "skill_hash": "5b2122ea435c1e4bc71bda966745694a6b9e54d04aefdfab0468b34cb50d5908",
+      "total_reported_tokens": 134395,
+      "uncached_input_tokens": 26472,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "candidate",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 96033,
+      "case": "type-consolidation",
+      "case_hash": "29864a892de6fd69f0c638bddc15e02e457f8c6ea4aacf6d63d61fc93e84b802",
+      "command_sha256": "d600ab5dcb5f2c7333f4b8212167e41607498ca52de1485484f1d8af6de271c7",
+      "elapsed_seconds": 60.205,
+      "execution_prompt_sha256": "73fd239d017a5de890e4078f8ae11bb063620a3634e16ab7c5457a1e4ec085ba",
+      "input_tokens": 124514,
+      "output_tokens": 2432,
+      "reasoning_output_tokens": 169,
+      "repetition": 1,
+      "report_sha256": "2bf09128e20abdb26357983801ace96045d30da24918fd4ae51b8303bfd71068",
+      "skill_hash": "eb0a307212f2a899c3fa47076e0ca6520c1c4d0f12b237af367f56a4bcbb7b45",
+      "total_reported_tokens": 126946,
+      "uncached_input_tokens": 28481,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "baseline",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 91457,
+      "case": "type-consolidation",
+      "case_hash": "29864a892de6fd69f0c638bddc15e02e457f8c6ea4aacf6d63d61fc93e84b802",
+      "command_sha256": "06c3cf98fe7c46bfcbe84cf6f860675d6cb63aa3000bd8289b4304049f46e315",
+      "elapsed_seconds": 75.482,
+      "execution_prompt_sha256": "73fd239d017a5de890e4078f8ae11bb063620a3634e16ab7c5457a1e4ec085ba",
+      "input_tokens": 123672,
+      "output_tokens": 2796,
+      "reasoning_output_tokens": 499,
+      "repetition": 2,
+      "report_sha256": "522882afc68d3f3d41098c9854789d44bbcd0e19050990325689af4131de5010",
+      "skill_hash": "5b2122ea435c1e4bc71bda966745694a6b9e54d04aefdfab0468b34cb50d5908",
+      "total_reported_tokens": 126468,
+      "uncached_input_tokens": 32215,
+      "workspace_unchanged": true
+    },
+    {
+      "arm": "candidate",
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 101928,
+      "case": "type-consolidation",
+      "case_hash": "29864a892de6fd69f0c638bddc15e02e457f8c6ea4aacf6d63d61fc93e84b802",
+      "command_sha256": "070039ccaaba10ad3fc2cc79446ce8d2846accd454a833aa763e5836b12ee498",
+      "elapsed_seconds": 71.171,
+      "execution_prompt_sha256": "73fd239d017a5de890e4078f8ae11bb063620a3634e16ab7c5457a1e4ec085ba",
+      "input_tokens": 132202,
+      "output_tokens": 2695,
+      "reasoning_output_tokens": 177,
+      "repetition": 2,
+      "report_sha256": "39b64f1a49926e2a8264db8f447bdd61318b723c89e083028e36a74ef5357cbf",
+      "skill_hash": "eb0a307212f2a899c3fa47076e0ca6520c1c4d0f12b237af367f56a4bcbb7b45",
+      "total_reported_tokens": 134897,
+      "uncached_input_tokens": 30274,
+      "workspace_unchanged": true
+    }
+  ]
+}

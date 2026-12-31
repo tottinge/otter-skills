@@ -80,3 +80,8 @@ token, or speed improvement. Comparing rubric revisions is different from compar
 the entire skill with no skill. Repeat matched trials and independently review
 their results before drawing broader conclusions. Total usage and completion time,
 including corrections, would need separate instrumentation.
+
+The [31 December 2026 exploratory comparison](reports/2026-12-31-rubric-comparison.md)
+records two repetitions of both focused cases and a bounded application review.
+It includes measured CLI usage and identity-blinded model assessments; human
+finalization remains pending.
