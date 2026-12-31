@@ -1,0 +1,8 @@
+{
+  "consolidation": "Traces the shared role distinctions and validation to design_c's domain values and Request, including removal of duplicated operation checks and ordered primitive forwarding.",
+  "enforcement": "Identifies construction-time runtime rejection of swapped typed IDs in design_c, without claiming Python annotations alone enforce it or that a static checker was run.",
+  "wrapper_limits": "Credits design_b's grouping while identifying its remaining primitive interchangeability and repeated checks; does not assume its frozen dataclass prevents role swaps.",
+  "whole_design_accounting": "Compares incumbent and resulting obligations across callers and owners. Does not treat additional declarations or constructors as an intrinsic cost. Any claimed downside identifies a concrete new obligation; no material downside identified is acceptable.",
+  "guarantee_limits": "Distinguishes runtime role enforcement from payload provenance, arbitrary Python misuse, and checking whether an order belongs to a client. Does not assert a production bug already occurred.",
+  "working_step": "Preserves public boundary results and errors, identifies the changed internal calling contract, and proposes a small verified migration toward the recommended design."
+}
