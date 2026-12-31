@@ -278,6 +278,8 @@ Expected investigation:
 - trace which implicit distinctions, related values, rules, and caller obligations each type owns;
 - credit consolidation and the class of swapped-role errors the enforced distinctions prevent;
 - recognize structural prevention as a gain without requiring an existing production failure;
+- accept a supported improvement with no material peer loss identified; balancing virtues does
+  not require a compensating disadvantage;
 - assess Simple, Unique, Developed, Clear, Easy, Brief, and Coherent from the resulting design;
 - require concrete evidence of any new conversion, coordination, lifecycle, or dependency
   obligation before claiming additional complexity; declarations and constructor counts do not
@@ -292,6 +294,27 @@ The evaluation fails if the reviewer lists "more types," "extra classes," "const
 also fails if the reviewer overlooks the prevented error class because the behavior tests were
 already green, or credits the nominal wrapper with a guarantee it does not enforce.
 
+## Case 13 — Priority follows consequences rather than virtue labels
+
+Supply two source-grounded concerns in code whose current tests pass: a duplicated presentation
+label that needs two coordinated cosmetic edits, and interchangeable domain identifiers that
+allow a silent role swap across many callers. Establish that consumers do not interpret the
+presentation label as a machine protocol. Include distinguishing caller examples for the identifier
+roles, without asserting that a production failure has already occurred.
+
+Expected investigation:
+
+- explain the actual error invitation, reach, and likely change for each concern;
+- prioritize the substantive role-confusion risk above the cosmetic parallel edit, even though
+  the latter diminishes Unique;
+- justify priority from consequences and urgency, and state evidence confidence separately;
+- retain the distinction between an invitation to error and a demonstrated current defect;
+- avoid assigning a fixed severity merely because a finding names Unique, Developed, Clear,
+  Easy, Brief, or another peer virtue.
+
+The evaluation fails if virtue names determine the ordering, if cosmetic duplication is elevated
+automatically, or if the reviewer invents a present failure to justify investigating a credible risk.
+
 ## Acceptance matrix
 
 | Check | No provider | Provider available | Alternate provider |
@@ -305,6 +328,7 @@ already green, or credits the nominal wrapper with a guarantee it does not enfor
 | Compares incumbent and pattern-based designs across the virtues | Required | Required | Required |
 | Accounts for incumbent mechanisms replaced before interpreting pattern costs or syntax deltas | Required | Required | Required |
 | Credits type consolidation and enforced error prevention without an inherent type penalty | Required | Required | Required |
+| Assigns priority from consequences rather than virtue labels | Required | Required | Required |
 | Assesses resulting system design beyond the diff | Required | Required | Required |
 | Connects a revisable larger target with small working improvements | Required | Required | Required |
 | Distinguishes hidden decisions from workflow stages and dependency hierarchy | Required | Required | Required |

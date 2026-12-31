@@ -33,6 +33,10 @@ Any proposed change must answer:
 If not, revert or choose a better design and a safe next step toward it. A smaller diff is not
 automatically a remedy. Completing a refactoring that leaves the software worse is not virtuous.
 
+An improvement can strengthen several virtues without weakening another. Report a material peer
+loss only with concrete evidence; "none identified" is a valid assessment. The virtues are not a
+conserved quantity, and balancing them does not require inventing a disadvantage.
+
 Apply the same test to the incumbent design and concrete alternatives, including appropriate named
 design patterns. Existing code and familiar idioms have no presumption of good design. Recommend
 a pattern-based alternative when it improves the virtues overall; distinguish the target design
@@ -129,7 +133,7 @@ make an intentional change to one silently alter another.
   from the implementation being checked.
 - Heuristics: version history of co-change; text/dupe detectors (with known limits).
 
-**Review implications:** Duplicated facts/algorithms and implicit shared assumptions are P1 when they can silently corrupt behaviour under maintenance.
+**Review implications:** Trace the parallel maintenance obligation and the consequences of a missed update. Distinguish shared knowledge from coincidentally similar text.
 
 ## 3. Simple — *as opposed to complicated*
 
@@ -163,7 +167,7 @@ reducing total complication; compact syntax can still hide many interacting path
   Unique, and Coherent. Credit the mechanism eliminated, trace the resulting responsibilities,
   and distinguish consolidation from a wrapper that leaves the old coordination intact.
 
-**Review implications:** Count operators, operands, paths—make measurable claims about the resulting design. High path complexity is typically P2. Compare the incumbent and alternative at the same scope; fewer changed lines, fewer classes, or familiar syntax do not establish simplicity.
+**Review implications:** Count operators, operands, paths—make measurable claims about the resulting design and explain the interactions they require. Compare the incumbent and alternative at the same scope; fewer changed lines, fewer classes, or familiar syntax do not establish simplicity.
 
 ## 4. Clear — *as opposed to puzzling*
 
@@ -179,7 +183,7 @@ side effects, failures, and contract limits—not by whether a name sounds pleas
 - Agents are often good at following local patterns—use that.
 - Clarity is more than restating mechanics in comments; better names/representations say *why* and *how it belongs*.
 
-**Review implications:** Name clarity findings as subjective but argue from audience and idioms. Disinformative names, not-logic, and reverse-engineering chores are usually P2.
+**Review implications:** Name clarity findings as subjective but argue from audience and idioms. Show the plausible false interpretation and what a maintainer might do because of it.
 
 ## 5. Easy — *as opposed to difficult to change*
 
@@ -200,7 +204,7 @@ that change and the people, tools, and system doing it.
 
 Improvements to Easy often improve Simple, Brief, Unique, Clear, or Coherent at the same time.
 
-**Review implications:** Ask what change is imminent and how hard it is. Structure that resists likely change is typically P3 (P2 if change is frequent/imminent). Prefer evidence-backed prep over speculative architecture.
+**Review implications:** Ask what change is imminent, how often it occurs, and how far its edits propagate. Prefer evidence-backed prep over speculative architecture.
 
 <a id="developed"></a>
 ## 6. Developed — *as opposed to primitive*
@@ -244,7 +248,7 @@ check behavior and boundary validation; credit the prevention separately from te
 - A better type often shortens arg lists, homes operations, speaks domain language, and reduces mishandling—improving Unique, Simple, Clear, Easy, Brief, and Coherent together.
 - When a concept keeps reassembling itself, the program is asking for a name.
 
-**Review implications:** Point at the primitive cluster and name the type/home. Usually P2–P3. Often a SPOT win.
+**Review implications:** Point at the primitive cluster, name the type/home, and identify the rules gathered and errors excluded. Credit the resulting SPOT gain when knowledge is consolidated.
 
 ## 7. Brief — *as opposed to chatty / low signal*
 
@@ -260,7 +264,7 @@ the information needed to avoid mistakes. Brevity earns its value through retain
 - Small functions replace repeated explanation; better representations delete whole categories of plumbing.
 - Do not discount Brief or confuse it with golf.
 
-**Review implications:** On its own, often P3–P4. Over-terse cleverness is a **clarity** defect. Prefer representation that removes noise without hiding information.
+**Review implications:** Show what consequential information the noise conceals. Over-terse cleverness is a **clarity** defect. Prefer representation that removes noise without hiding information.
 
 ## 8. Coherent — *as opposed to contradictory dialects*
 
@@ -279,7 +283,7 @@ models; forcing them together can introduce rather than remove errors.
 - Coherence is **not** "everything looks the same." One forced pattern can be consistent and still make little sense.
 - Before adding abstraction: how does this system already express similar ideas? Extend the language or invent another way to say the same thing?
 
-**Review implications:** Conflicting dialects for the same knowledge, pattern thrash, and vocabulary drift are typically P2–P3 (P1 when they encode competing truths that break Unique/Working). Prefer reinforcing existing good language over novel local styles.
+**Review implications:** Identify the conflicting meaning or convention and the false assumption it invites across consumers. Prefer reinforcing existing good language over novel local styles.
 
 ---
 

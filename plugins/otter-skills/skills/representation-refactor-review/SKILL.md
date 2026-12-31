@@ -106,7 +106,7 @@ an explicit skill/provider evaluation or substitution.
    advance that target. Revisit both levels as evidence changes.
    Leave a concern out if no concrete improvement is justified.
 9. For each proposed or implemented step, connect the mechanism removed or protected to its
-   expected virtue gain, possible peer loss, and behavioral protection. Reassess the actual
+   expected virtue gain, any evidenced peer loss, and behavioral protection. Reassess the actual
    resulting design after an implemented step. A smell label or completed named refactoring
    alone does not establish improvement; use the catalogs as choices rather than a checklist.
 
@@ -238,12 +238,15 @@ priority sections:
 - Observation: what the code demonstrates
 - Inference: the error opportunity this representation creates, and the supporting evidence or uncertainty
 - Action: target design, the incumbent mechanisms it replaces, and the next small refactoring step
-- Why necessary: how the step reduces that error opportunity, expected virtue gains, and material peer tradeoffs
+- Why necessary: how the step reduces that error opportunity, expected virtue gains, and material peer tradeoffs, if any
 ```
 
-Every finding needs all six fields. P1 threatens Working or Unique; P2 seriously pressures Simple,
-Clear, Developed, or Coherent; P3 concerns likely changeability or mild drift; P4 is polish and
-must not be inflated. Finish with verification gaps and a short verdict.
+Every finding needs all six fields. Assign priority from the consequence, reach, and urgency of
+the observed issue, not from which virtue names it. P1 covers serious behavioral failure or an
+imminent high-impact error opportunity; P2 covers substantial behavioral or maintenance risk;
+P3 covers localized maintenance difficulty or lower-risk drift; P4 covers low-impact polish.
+State evidence confidence separately; a smell alone establishes neither a defect nor its severity.
+Finish with verification gaps and a short verdict.
 
 When findings share a design cause, give one concise overall design argument: the incumbent's
 shape, the concrete alternatives and their tradeoffs, the selected target, and how the proposed
@@ -256,7 +259,8 @@ Assess the state of the system's internal design after each change, compared wit
 Keep a recommendation only if behavior remains Working and the overall representation improves
 across the peer virtues together. Include affected existing code and callers; a simpler diff can
 add operators, operands, paths, primitive coordination, or distributed semantics to the system.
-Name the tradeoff: vocabulary, ownership, path count, changeability, indirection, or coupling.
+Report material tradeoffs in vocabulary, ownership, paths, changeability, indirection, or coupling
+when supported by evidence. "None identified" is valid; do not invent a peer loss to fill the report.
 Small steps control execution risk; the smallest diff is not a design objective. Do not refactor
 for fewer lines or smaller files alone. Prefer the more virtuous resulting design even when the
 cumulative diff is large. Plan small diffs toward that target, each leaving the system working
