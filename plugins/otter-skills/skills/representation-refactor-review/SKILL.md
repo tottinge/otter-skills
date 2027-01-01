@@ -137,6 +137,9 @@ Use these as questions, not automatic prescriptions:
 - Dead branches or obsolete parameters: is a ghost dialect misleading maintainers?
 - Module boundaries: which decision is protected, and which plausible changes still require callers
   to know its representation, preparation, or sequencing rules?
+- Nested navigation: must readers reconstruct intermediate shapes, valid keys, positional roles,
+  or selection rules? Apply [S40: Nested navigators / Implicit schema](references/smell-catalog.md#s40);
+  assess the knowledge burden even for a short expression used only once.
 
 For ZOM, ask what multiplied: values suggest a collection, fields a value object, behavior an
 owner, roles a strategy/table, states a state model, rules a policy, and scattered ownership one

@@ -11,9 +11,16 @@ Researched 2026-12-30. Coverage includes all 23 smells in the
 [Refactoring.Guru index](https://refactoring.guru/refactoring/smells), with current aliases;
 the additional Mysterious Name, Global Data, Mutable Data, and Loops headings from
 [Beck and Fowler's second-edition chapter](https://www.oreilly.com/library/view/refactoring-improving-the/9780134757681/ch03.xhtml);
-and five additional smell names from Industrial Logic. Seven further entries make recurring
+and five additional smell names from Industrial Logic. Further entries make recurring
 local review concerns searchable. This is a bounded working catalog, not a claim that the
 literature has a closed or exhaustive list of smells.
+
+Nested-navigation connections were researched 2027-01-01. Marc Eaddy's
+[Code Health: Obsessed With Primitives?](https://testing.googleblog.com/2017/11/obsessed-with-primitives.html)
+explicitly covers nested pairs and meaningful collection indices/keys; Martin Ueding's
+[Primitive Obsession](https://martin-ueding.de/posts/primitive-obsession/) discusses Python
+dictionary schemas, string-key knowledge, and typo risks. S40–S42 are local searchable
+headings for these overlapping concerns, not newly attributed names from those authors.
 
 Joshua Kerievsky / Industrial Logic's
 [Smells to Refactorings Cheatsheet](https://www.industriallogic.com/blog/smells-to-refactorings-cheatsheet/)
@@ -68,7 +75,7 @@ Independent expected answers must survive consolidation of production rules.
 | Dependencies | [S19](#s19) feature envy; [S20](#s20) intimacy / insider trading; [S21](#s21) message chains; [S22](#s22) middle man; [S23](#s23) incomplete library |
 | Additional second-edition headings | [S24](#s24) mysterious name; [S25](#s25) global data; [S26](#s26) mutable data; [S27](#s27) loops |
 | Additional Industrial Logic headings | [S28](#s28) combinatorial explosion; [S29](#s29) conditional complexity; [S30](#s30) indecent exposure; [S31](#s31) oddball solution; [S32](#s32) solution sprawl |
-| Local entries for established concerns | [S33](#s33) flag arguments; [S34](#s34) repeated special cases; [S35](#s35) magic literals; [S36](#s36) maintained derived data; [S37](#s37) query with effects; [S38](#s38) hidden call ordering; [S39](#s39) disguising and unmasking |
+| Local entries for established concerns | [S33](#s33) flag arguments; [S34](#s34) repeated special cases; [S35](#s35) magic literals; [S36](#s36) maintained derived data; [S37](#s37) query with effects; [S38](#s38) hidden call ordering; [S39](#s39) disguising and unmasking; [S40](#s40) nested navigators / implicit schema; [S41](#s41) positional records; [S42](#s42) stringly typed records |
 
 ## Symptoms and conditional remedies
 
@@ -102,11 +109,12 @@ Independent expected answers must survive consolidation of production rules.
 <a id="s04"></a>
 ### S04: Primitive obsession
 
-- **Observe:** identifiers, units, states, ranges, or structured records are repeatedly interpreted through interchangeable primitives.
+- **Observe:** identifiers, units, states, ranges, or structured records are interpreted through interchangeable primitives. Includes nested primitive structures ([S40](#s40)), positional records ([S41](#s41)), and unchecked fixed-field dictionaries/hashes ([S42](#s42)); these can create a knowledge burden on their first use.
 - **Error invitation → virtues:** swapped IDs, mixed units, invalid combinations, or bypassed validation remain representable (**Developed**, **Clear**, **Unique**).
 - **Candidates:** [R13](refactoring-catalog.md#r13) distinguishes a domain value; [R09](refactoring-catalog.md#r09) names structured fields; [R11](refactoring-catalog.md#r11) groups a real concept; [K03](refactoring-catalog.md#k03) owns evidenced state transitions.
 - **Fit / protection:** verify the type distinction is enforced, construction owns relevant rules, and conversions preserve accepted inputs and formats. An alias or bag of primitive fields may leave swaps possible. See the `check_status` example in [Developed](virtues.md#6-developed--as-opposed-to-primitive).
 - **Vocabulary / candidates:** [Primitive Obsession](https://refactoring.guru/smells/primitive-obsession).
+- **Further reading:** Marc Eaddy's [Code Health: Obsessed With Primitives?](https://testing.googleblog.com/2017/11/obsessed-with-primitives.html) covers nested pairs and meaningful indices/keys; Martin Ueding's [Primitive Obsession](https://martin-ueding.de/posts/primitive-obsession/) covers Python dictionary contents consumers must know.
 
 <a id="s05"></a>
 ### S05: Long parameter list
@@ -260,6 +268,7 @@ Independent expected answers must survive consolidation of production rules.
 - **Candidates:** [R45](refactoring-catalog.md#r45) offers a meaningful boundary operation; [R01](refactoring-catalog.md#r01) plus [R18](refactoring-catalog.md#r18) moves the actual work toward an owner.
 - **Fit / protection:** fluent builders and pipelines may express one coherent public protocol. Do not count dots. Check missing relationships, retrieval timing, and whether forwarding merely creates [S22](#s22).
 - **Vocabulary / candidates:** [Message Chains](https://refactoring.guru/smells/message-chains).
+- **Related:** [S40](#s40) applies this navigation-dependency reasoning to nested dictionary, hash, and array access. This extension concerns consumer knowledge, not the number of dots or brackets.
 
 <a id="s22"></a>
 ### S22: Middle man
@@ -392,6 +401,7 @@ refactoring vocabulary.
 - **Candidates:** [R48](refactoring-catalog.md#r48) names one meaningful literal; [R13](refactoring-catalog.md#r13) gives richer units or rules a home; [R18](refactoring-catalog.md#r18) gathers actual policy.
 - **Fit / protection:** equal literals can be independent facts. A constant name alone does not enforce a rule. Check units, inclusive limits, serialized values, and independently calculated expected results.
 - **Technique source:** [Replace Magic Literal](https://refactoring.com/catalog/replaceMagicLiteral.html).
+- **Related:** [S41](#s41) covers positions standing for named fields; [S40](#s40) covers unexplained member selection inside a navigation path. A named index constant alone does not declare or enforce the record schema or selection contract.
 
 <a id="s36"></a>
 ### S36: Independently maintained derived data
@@ -428,3 +438,32 @@ refactoring vocabulary.
 - **Candidates:** [R13](refactoring-catalog.md#r13) preserves meaningful domain values; [R09](refactoring-catalog.md#r09) carries named structure; [R12](refactoring-catalog.md#r12) passes an existing whole value instead of a fragment requiring reconstruction; [R23](refactoring-catalog.md#r23) passes an explicit phase product. Use one collection shape for zero, one, or many ordinary results.
 - **Fit / protection:** necessary serialization at a real storage or transport boundary alone does not establish this smell. Preserve consumer-relevant distinctions through that boundary, decode once, and format for display at the delivery edge. External inputs still need validation; validity tied to mutable state may require a fresh check. Preserve supported formats, empty/error meanings, ordering, and freshness. Verify end-to-end values, including delimiter-bearing text, rather than only testing encode/decode helpers in isolation.
 - **Source:** Tim Ottinger, [Disguising and Unmasking Antipattern](https://agileotter.dev/posts/2026-11-14-disguising-and-unmasking-antipattern.html). Related to [S04](#s04), but specifically concerns knowledge obscured by a producer and recovered downstream.
+
+<a id="s40"></a>
+### S40: Nested navigators / Implicit schema
+
+- **Observe:** expressions such as `first["data"]["files"][0]` or `x[1][3]["doggie"][0]` require readers to reconstruct intermediate shapes, valid keys, element meanings, or selection rules from producers and other uses. Unnamed intermediate structures compound that burden. Review the implicit contract even on the first occurrence; neither brevity nor lack of repetition establishes acceptability. Depth prompts investigation, not a numeric cutoff. Attribute chains, XPath, and similar path expressions can impose the same burden.
+- **Error invitation → virtues:** misspelled or differently capitalized field keys fail at runtime in an unchecked dictionary; positional fields can be silently confused; unexplained selections rely on nonemptiness and ordering assumptions. Readers and agents can make plausible but incorrect edits because the schema and meaning live outside the expression (**Developed**, **Clear**). Repeated consumer knowledge also threatens **Unique** and **Easy** when layout or selection rules change. A short expression does not establish **Brief** or **Simple** across the affected design.
+- **Distinguish:** a position may stand for a field (`record[0]` means customer ID), or select a member (`files[0]` chooses the first file). The former calls for named structure; the latter needs an explicit reason why order makes that member appropriate. Use positions to express order, names to express roles, and make any rule turning order into a role explicit. Do not invent a meaning such as “primary” unless the program establishes it.
+- **Candidates:** [R09](refactoring-catalog.md#r09) declares named structure; [G05](refactoring-catalog.md#g05) replaces positional records; [R13](refactoring-catalog.md#r13) develops concepts and their rules; [R01](refactoring-catalog.md#r01)/[R18](refactoring-catalog.md#r18) gives a selection rule an explicit home; [R45](refactoring-catalog.md#r45) protects a route behind a meaningful contract. A checked structural schema can catch field-name mistakes without requiring a new runtime class. Decode and validate external structures at their owning boundary, and expose the concepts consumers need. Naming intermediate values can reveal concepts, but replacing brackets with dots, introducing constants for every index, or wrapping the same route without supplying a contract may leave the knowledge burden intact.
+- **Fit / protection:** ordinary sequences, mathematical coordinates, declared record schemas, and localized navigation of a documented transport format can be appropriate when shapes, ordering, and selection meanings are explicit to the intended audience. Ask whether a maintainer can use the value correctly from its contract without tracing its assembly. Accept the navigation when that contract makes its cost reasonable; do not require a class per level or flag every nested lookup. Static checking does not validate external input. Preserve supported keys and formats, field meanings, ordering, empty/missing cases, and failure behavior; replacing an exception with a silent default is a behavioral change.
+- **Language pressure:** capable built-in collections make it inexpensive to assemble and transform useful structures while leaving their schema implicit. Python dictionaries/lists/tuples and Ruby hashes/arrays make this especially tempting: convenience for the author can defer semantic work to every maintainer, human or agent. This is a design explanation, not evidence that these languages have the highest prevalence; the Google example uses C++ containers. Develop the representation when domain meaning outgrows the collection contract, while retaining useful collection operations.
+- **Source / relationship:** local synthesis from Tim Ottinger's examples, supported by Eaddy's [nested-pair and magic-index examples](https://testing.googleblog.com/2017/11/obsessed-with-primitives.html) and Ueding's [Python dictionary discussion](https://martin-ueding.de/posts/primitive-obsession/). Extends [S04](#s04) and overlaps [S21](#s21). [S41](#s41) and [S42](#s42) isolate positional and string-field hazards that also occur without nesting; [S35](#s35) covers hidden selection policy. Report one concern when these labels describe the same cause. Apply [S39](#s39) only when a producer obscures knowledge consumers must recover.
+
+<a id="s41"></a>
+### S41: Positional records / Meaningful array slots
+
+- **Observe:** a list, tuple, array, or generic pair uses positions to identify fields with distinct roles, such as `record[0]` for customer ID and `record[1]` for account ID. The reader needs a separate position-to-meaning map; nesting compounds this through [S40](#s40).
+- **Error invitation → virtues:** swapping same-typed fields can silently change meaning, and inserting a field can invalidate distant consumers (**Developed**, **Clear**, **Easy**). Repeated slot conventions create parallel maintenance obligations (**Unique**).
+- **Candidates:** [G05](refactoring-catalog.md#g05) replaces slots with named fields; [R09](refactoring-catalog.md#r09) owns record representation; [R13](refactoring-catalog.md#r13) distinguishes field meanings and owns their rules. Named records improve discovery even when immutable or behavior-light; distinct field types or validation may be needed to prevent same-typed swaps during construction.
+- **Fit / protection:** ordinary sequences, mathematical vectors, and locally obvious unpacking can have adequate positional contracts. `files[0]` selects a collection member rather than identifying a record field; investigate its ordering and selection policy under [S35](#s35)/[S40](#s40). Preserve order, arity, external formats, equality, and supported unpacking when migrating a record. Naming an index improves explanation but does not prevent wrong-slot construction or access.
+- **Source / relationship:** local heading under [S04](#s04), supported by Eaddy's [nested pairs and meaningful indices](https://testing.googleblog.com/2017/11/obsessed-with-primitives.html) and [Replace Array with Object](https://refactoring.guru/replace-array-with-object). Distinct from [S06](#s06): repetition of traveling values is not required to expose an implicit positional schema.
+
+<a id="s42"></a>
+### S42: Stringly typed records / Unchecked field keys
+
+- **Observe:** a dictionary or hash represents a record with a known set of fields, but consumers supply ordinary strings or symbols without a declared, checked field contract. They must discover valid keys, capitalization, required/optional fields, and value types from construction and use sites.
+- **Error invitation → virtues:** a misspelled field can fail at runtime, return an unintended missing value, or create a different field during assignment; consumers can disagree about field presence or meaning (**Developed**, **Clear**, **Coherent**). Scattered schema assumptions threaten **Unique** and **Easy**.
+- **Candidates:** [R09](refactoring-catalog.md#r09) gives the record named structure and an owner; [R13](refactoring-catalog.md#r13) preserves meaningful values and rules. Use an enforced structural schema or named record where it supplies the needed contract. Validate external data at its boundary; runtime field validation and static checking provide different protections. Constant keys or Ruby symbols alone do not enforce field membership or value types.
+- **Fit / protection:** a genuine map with open-ended domain keys is a different concept from a fixed-field record. Documented transport dictionaries and intentionally extensible metadata may remain suitable, especially behind a local decoding boundary. Attribute syntax alone does not establish checking in a dynamic language. Preserve missing-versus-null meanings, accepted keys, extensibility, serialization, and failure behavior; silent defaults can hide misspellings rather than resolve them.
+- **Source / relationship:** local heading under [S04](#s04), supported by Ueding's [Primitive Obsession](https://martin-ueding.de/posts/primitive-obsession/) and Refactoring.Guru's [string field-name symptom](https://refactoring.guru/smells/primitive-obsession). [S40](#s40) covers compounded navigation; [S39](#s39) applies when known distinctions are obscured and reconstructed downstream.

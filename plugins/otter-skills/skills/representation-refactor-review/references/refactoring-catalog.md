@@ -161,6 +161,7 @@ Consult the source for the named technique and evaluate the actual design before
 | <a id="g02"></a>G02 [Introduce Local Extension](https://refactoring.guru/introduce-local-extension) | Wrap or extend a library value with a coherent set of missing operations. | Developed, Easy; check delegation, equality, conversions, version assumptions, and inherited promises. |
 | <a id="g03"></a>G03 [Extract Interface](https://refactoring.guru/extract-interface) | Express a real client role with its required promises. | Clear, Developed, Easy; a declaration alone does not hide a decision or reduce consumer knowledge. |
 | <a id="g04"></a>G04 [Form Template Method](https://refactoring.guru/form-template-method) | Share a genuine algorithm skeleton while keeping appropriate variant steps. | Unique, Coherent; inherited hooks can create ordering constraints or couple independent algorithms. |
+| <a id="g05"></a>G05 [Replace Array with Object](https://refactoring.guru/replace-array-with-object) | Replace positional record fields with named structure; addresses [S41](smell-catalog.md#s41) and positional levels within [S40](smell-catalog.md#s40). Related to [R09](#r09); ordinary collections remain collections. | Developed, Clear, Easy; preserve slot meanings, construction order, external formats, equality, and supported unpacking. Named fields alone may still accept swapped same-typed construction values. |
 
 ## Delivery and evolution recipes
 
